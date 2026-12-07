@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riwayat Anak - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/history-ortu.css'])
+</head>
+<body>
+  <div class="nt-shell">
+    <div class="nt-shell-backdrop"></div>
+
+    <aside class="nt-sidebar" aria-label="Navigasi Orang Tua">
+      <div class="nt-sidebar-brand">
+        <a href="/db-ortu" class="nt-brand-link">
+          <span class="nt-brand-mark">
+            <img src="/img/only-logo.png" alt="Logo NutriTumbuh">
+          </span>
+          <span class="nt-brand-text">NutriTumbuh</span>
+        </a>
+        <span class="nt-role-tag">Orang Tua</span>
+      </div>
+
+      <nav class="nt-sidebar-nav">
+        <div class="nt-nav-section">
+          <span class="nt-nav-label">Menu Utama</span>
+          <a href="/db-ortu" class="nt-nav-link" data-page="dashboard">
+            <x-icon name="grid" />
+            <span>Dashboard</span>
+          </a>
+          <a href="/input-ortu" class="nt-nav-link" data-page="input">
+            <x-icon name="sparkle" />
+            <span>Rekomendasi Menu</span>
+          </a>
+          <a href="/history-ortu" class="nt-nav-link active" data-page="history">
+            <x-icon name="history" />
+            <span>Riwayat &amp; Grafik</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nt-sidebar-footer">
+        <button type="button" class="nt-sidebar-logout" data-logout>
+          <x-icon name="logout" />
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="nt-main">
+      <header class="nt-topbar">
+        <div class="nt-topbar-left">
+          <button type="button" class="nt-menu-btn" data-shell-toggle aria-label="Buka menu navigasi">
+            <x-icon name="menu" />
+          </button>
+          <div class="nt-topbar-heading">
+            <span class="nt-topbar-title">Riwayat &amp; Grafik Anak</span>
+            <span class="nt-topbar-sub">Kurva pertumbuhan WHO, log asupan harian, dan evaluasi bulanan</span>
+          </div>
+        </div>
+        <div class="nt-topbar-right">
+          <div class="profile-ortu profile-account">
+            <button type="button" class="avatar-initial avatar-sm profile-avatar-btn" id="avatar-ortu" data-profile-trigger aria-label="Buka informasi profil akun">?</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="nt-workspace history-content">
+        <!-- Header & Patient Summary Ribbon -->
+        <div class="mb-5">
+          <p class="text-xs font-medium text-[#5D6D66] flex items-center gap-1.5">
+            <span>Riwayat Anak</span>
+            <span>/</span>
+            <span class="text-[#0B5D43] font-semibold" id="breadcrumb-name">Memuat...</span>
+          </p>
+          <h1 class="mt-1 font-display text-2xl font-bold tracking-tight text-[#13201B]">Rekam Tumbuh Kembang &amp; Asupan</h1>
+        </div>
+
+        <section class="nt-glass-card overflow-hidden mb-5">
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="avatar-initial avatar-md shrink-0" id="avatar-anak">?</div>
+              <div>
+                <h2 class="font-display text-xl font-bold text-[#13201B]" id="profile-name">Memuat Data...</h2>
+                <p class="text-xs text-[#5D6D66] mt-0.5">Orang Tua / Wali: <strong class="text-[#34443D]" id="profile-ibu">-</strong></p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-medium text-[#5D6D66]">Status Pemantauan:</span>
+              <div class="status-value normal" id="profile-status">
+                <span class="status-dot"></span>
+                <span id="profile-status-text">Belum diukur</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 divide-x divide-[#0F4834]/10 border-t border-[#0F4834]/10 bg-[#F4F8F5]/75">
+            <div class="px-5 py-3">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5D6D66]">Usia Anak</p>
+              <p class="mt-0.5 font-mono text-sm font-bold text-[#13201B]" id="profile-age">-</p>
+            </div>
+            <div class="px-5 py-3">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5D6D66]">BB Terakhir</p>
+              <p class="mt-0.5 font-mono text-sm font-bold text-[#13201B]"><span id="profile-bb">-</span> kg</p>
+            </div>
+            <div class="px-5 py-3">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5D6D66]">TB Terakhir</p>
+              <p class="mt-0.5 font-mono text-sm font-bold text-[#13201B]"><span id="profile-tb">-</span> cm</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEARCH & FILTER TOOLBAR -->
+        <div class="search-filter-bar mb-6 flex flex-col md:flex-row gap-3">
+          <div class="flex-1 flex items-center rounded-xl border border-[#0F4834]/20 bg-white/92 px-3.5 shadow-[inset_0_1px_0_#ffffff] focus-within:border-[#0B5D43]">
+            <span class="text-[#5D6D66] mr-2.5 flex items-center"><x-icon name="search" /></span>
+            <input type="text" id="search-makanan" placeholder="Cari log makanan (misal: Bayam, Telur)..." class="w-full border-0 bg-transparent py-2.5 text-sm text-[#13201B] placeholder:text-[#5D6D66]/65 outline-none">
+          </div>
+
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+            <select class="nt-select w-full sm:w-auto min-w-[205px]" id="filter-bulan" aria-label="Filter bulan riwayat">
+              <option value="">Semua (7 Hari Terakhir)</option>
+            </select>
+
+            <button type="button" class="btn-print-riwayat nt-btn nt-btn--secondary shrink-0" id="btn-cetak-riwayat">
+              <x-icon name="print" />
+              <span>Cetak Riwayat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LAYOUT 1: TIMELINE + CHART + SUMMARY -->
+        <div class="timeline-layout" id="timeline-layout">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <!-- Left 7 Cols: Growth Chart + Chronological Timeline -->
+            <div class="xl:col-span-7 space-y-6">
+              <section class="nt-glass-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#0F4834]/10 mb-4">
+                  <div>
+                    <h3 class="font-display text-base font-bold text-[#13201B]">Grafik Pertumbuhan WHO</h3>
+                    <p class="text-xs text-[#5D6D66] mt-0.5">Garis acuan Permenkes/WHO (bukan diagnosis klinis).</p>
+                  </div>
+                  <div class="inline-flex rounded-xl bg-[#E8EFEA]/85 p-1 border border-[#0F4834]/10" role="group" aria-label="Pilih indikator pertumbuhan">
+                    <button type="button" class="growth-tab active" data-indikator="bb_u">BB/U</button>
+                    <button type="button" class="growth-tab" data-indikator="tb_u">TB/U</button>
+                  </div>
+                </div>
+                <div class="h-[290px] relative">
+                  <canvas id="growthChart"></canvas>
+                </div>
+                <p class="text-sm text-[#5D6D66] text-center py-6" id="growth-empty" hidden>Belum ada data pengukuran.</p>
+              </section>
+
+              <section class="nt-glass-card p-5 sm:p-6">
+                <div class="flex items-center gap-2 pb-4 border-b border-[#0F4834]/10 mb-5">
+                  <span class="text-[#0B5D43]"><x-icon name="fork" /></span>
+                  <h2 class="font-display text-base font-bold text-[#13201B]">Log Makanan Harian</h2>
+                </div>
+                <div class="timeline" id="timeline-container"></div>
+              </section>
+            </div>
+
+            <!-- Right 5 Cols: Analysis + Monthly Carousel + Daily Note -->
+            <div class="xl:col-span-5 space-y-6">
+              <section class="nt-analysis-panel">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="text-[#0B5D43]"><x-icon name="sparkle" /></span>
+                  <h3 class="font-display text-base font-bold text-[#13201B]">Ringkasan Pertumbuhan</h3>
+                </div>
+                <p class="text-sm leading-relaxed text-[#34443D]" id="ai-analysis-text">
+                  Perubahan berat badan <span id="ai-child-name">Si Kecil</span> dan asupan protein harian dapat dipantau melalui grafik pertumbuhan serta catatan terbaru.
+                </p>
+              </section>
+
+              <section class="nt-glass-card p-5 sm:p-6">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[#0B5D43]"><x-icon name="activity" /></span>
+                  <h2 class="font-display text-base font-bold text-[#13201B]">Status Pemenuhan Gizi</h2>
+                </div>
+                <p class="text-xs text-[#5D6D66] mb-4">Evaluasi bulanan ketercapaian target AKG anak.</p>
+
+                <div class="nutrition-status-list" aria-live="polite">
+                  <p class="month-desc text-xs text-[#5D6D66]">Memuat status pemenuhan gizi...</p>
+                </div>
+              </section>
+
+              <section class="nt-glass-card p-5 sm:p-6 space-y-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-[#0B5D43]"><x-icon name="memo" /></span>
+                  <h2 class="font-display text-base font-bold text-[#13201B]">Catatan Harian</h2>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#34443D] mb-1.5" for="daily-note">Detail Catatan</label>
+                  <textarea class="nt-textarea" id="daily-note" rows="3" placeholder="Tuliskan catatan nafsu makan atau perkembangan anak..."></textarea>
+                  <span class="block mt-1 text-[11px] text-[#5D6D66]">*Opsional</span>
+                </div>
+                <button type="button" class="nt-btn nt-btn--primary w-full" id="btn-save-note">
+                  <x-icon name="save" />
+                  <span>Simpan Catatan</span>
+                </button>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYOUT 2: GRID BULANAN -->
+        <div class="grid-layout space-y-5" id="grid-layout" style="display: none;">
+          <div class="nt-glass-card p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#0F4834]/10 mb-5">
+              <div class="flex items-center gap-2">
+                <span class="text-[#0B5D43]"><x-icon name="fork" /></span>
+                <h2 class="font-display text-lg font-bold text-[#13201B]">Log Makanan Harian &mdash; <span id="grid-bulan-label">-</span></h2>
+              </div>
+              <button type="button" class="nt-btn nt-btn--secondary nt-btn--sm" id="btn-kembali-timeline">
+                <x-icon name="arrow-left" />
+                <span>Kembali ke Timeline</span>
+              </button>
+            </div>
+
+            <div class="daily-log-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="daily-log-grid"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="nt-mobile-dock" aria-label="Navigasi cepat mobile">
+      <a href="/db-ortu" class="nt-dock-item">
+        <x-icon name="grid" />
+        <span>Dashboard</span>
+      </a>
+      <a href="/input-ortu" class="nt-dock-item">
+        <x-icon name="sparkle" />
+        <span>Menu</span>
+      </a>
+      <a href="/history-ortu" class="nt-dock-item active">
+        <x-icon name="history" />
+        <span>Riwayat</span>
+      </a>
+    </nav>
+  </div>
+
+  @vite(['resources/js/api.js'])
+  @vite(['resources/js/profile-menu.js'])
+  @vite(['resources/js/history-ortu.js'])
+</body>
+</html>

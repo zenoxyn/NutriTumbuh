@@ -1,0 +1,121 @@
+/* Priority Triage Table Page — Liquid Glass Clinical Surfaces */
+
+.riwayat-table th {
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-500);
+  background: rgba(244, 248, 245, 0.88);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.riwayat-table td {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--ink-700);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.riwayat-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.perhatian-row {
+  cursor: pointer;
+  transition: background-color 140ms var(--nt-ease);
+}
+
+.perhatian-row:hover {
+  background: rgba(11, 93, 67, 0.04);
+}
+
+.table-empty-cell {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--ink-500);
+  font-size: 13.5px;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.user-avatar.yellow { background: #fef3c7; color: #b45309; }
+.user-avatar.red { background: #fee2e2; color: #b91c1c; }
+.user-avatar.gray { background: #eef2ef; color: #475569; }
+
+.user-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.perhatian-jk {
+  font-size: 12px;
+  color: var(--ink-500);
+}
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-status.gizi-kurang { background: #fef3c7; color: #b45309; }
+.badge-status.gizi-buruk { background: #fee2e2; color: #b91c1c; }
+.badge-status.belum-ukur { background: #eef2ef; color: #475569; }
+
+.perhatian-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.btn-lihat {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-lihat:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn-lihat--primary {
+  border-color: rgba(11, 93, 67, 0.35);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.btn-lihat--primary:hover {
+  background: var(--accent);
+  color: #ffffff;
+}

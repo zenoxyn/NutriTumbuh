@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Balita Perlu Perhatian - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/perhatian-kader.css'])
+</head>
+<body>
+  <div class="nt-shell">
+    <div class="nt-shell-backdrop"></div>
+
+    <aside class="nt-sidebar" aria-label="Navigasi Kader Posyandu">
+      <div class="nt-sidebar-brand">
+        <a href="/db-kader" class="nt-brand-link">
+          <span class="nt-brand-mark">
+            <img src="/img/only-logo.png" alt="Logo NutriTumbuh">
+          </span>
+          <span class="nt-brand-text">NutriTumbuh</span>
+        </a>
+        <span class="nt-role-tag">Kader</span>
+      </div>
+
+      <nav class="nt-sidebar-nav">
+        <div class="nt-nav-section">
+          <span class="nt-nav-label">Pemantauan Wilayah</span>
+          <a href="/db-kader" class="nt-nav-link">
+            <x-icon name="grid" />
+            <span>Dashboard Wilayah</span>
+          </a>
+          <a href="/perhatian-kader" class="nt-nav-link active">
+            <x-icon name="alert-circle" />
+            <span>Perlu Perhatian</span>
+          </a>
+          <a href="/ukur-kader" class="nt-nav-link">
+            <x-icon name="ruler" />
+            <span>Catat Pengukuran</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nt-sidebar-footer">
+        <button type="button" class="nt-sidebar-logout" data-logout>
+          <x-icon name="logout" />
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="nt-main">
+      <header class="nt-topbar">
+        <div class="nt-topbar-left">
+          <button type="button" class="nt-menu-btn" data-shell-toggle aria-label="Buka menu navigasi">
+            <x-icon name="menu" />
+          </button>
+          <div class="nt-topbar-heading">
+            <span class="nt-topbar-title">Balita Perlu Perhatian</span>
+            <span class="nt-topbar-sub">Prioritas tindak lanjut untuk kategori Perlu Pemantauan, Perlu Rujukan, atau Belum Diukur</span>
+          </div>
+        </div>
+        <div class="nt-topbar-right">
+          <a href="/ukur-kader" class="nt-btn nt-btn--primary nt-btn--sm hidden sm:inline-flex">
+            <x-icon name="plus" />
+            <span>Catat Pengukuran</span>
+          </a>
+          <div class="profile profile-account">
+            <button type="button" class="avatar-initial avatar-sm profile-avatar-btn" id="avatar-kader" data-profile-trigger aria-label="Buka informasi profil akun">?</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="nt-workspace riwayat-page space-y-5">
+        <section class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <a href="/db-kader" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5D6D66] hover:text-[#0B5D43] no-underline">
+              <x-icon name="arrow-left" />
+              <span>Kembali ke Dashboard</span>
+            </a>
+            <h1 class="mt-2 font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#13201B]">Antrean Prioritas Tindak Lanjut</h1>
+            <p class="mt-1 text-sm text-[#5D6D66]">Menampilkan anak berstatus Perlu Pemantauan, Perlu Rujukan, serta yang belum memiliki catatan timbang.</p>
+          </div>
+        </section>
+
+        <section class="nt-glass-card overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#0F4834]/10 flex flex-wrap items-center justify-between gap-3 bg-[#F4F8F5]/65">
+            <div class="flex items-center gap-2 text-xs font-semibold text-[#34443D]">
+              <span class="text-amber-700"><x-icon name="alert-circle" /></span>
+              <span>Daftar Anak Binaan Memerlukan Evaluasi</span>
+            </div>
+            <span class="text-xs text-[#5D6D66]">Klik Detail atau Ukur untuk tindak lanjut langsung</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="riwayat-table w-full text-left border-collapse">
+              <thead>
+                <tr>
+                  <th>Nama Balita</th>
+                  <th>Usia / JK</th>
+                  <th>Nama Orang Tua</th>
+                  <th>Wilayah Dusun</th>
+                  <th>Kategori Pemantauan</th>
+                  <th class="text-right">Tindakan Cepat</th>
+                </tr>
+              </thead>
+              <tbody id="riwayat-table-body">
+                <tr>
+                  <td colspan="6" class="table-empty-cell">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Floating Glass Mobile Dock -->
+    <nav class="nt-mobile-dock" aria-label="Navigasi cepat kader">
+      <a href="/db-kader" class="nt-dock-item">
+        <x-icon name="grid" />
+        <span>Wilayah</span>
+      </a>
+      <a href="/perhatian-kader" class="nt-dock-item active">
+        <x-icon name="alert-circle" />
+        <span>Perhatian</span>
+      </a>
+      <a href="/ukur-kader" class="nt-dock-item">
+        <x-icon name="ruler" />
+        <span>Catat Ukur</span>
+      </a>
+    </nav>
+  </div>
+
+  @vite(['resources/js/api.js'])
+  @vite(['resources/js/profile-menu.js'])
+  @vite(['resources/js/perhatian-kader.js'])
+</body>
+</html>

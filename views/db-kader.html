@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Kader - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/db-kader.css'])
+</head>
+<body>
+  <div class="nt-shell">
+    <div class="nt-shell-backdrop"></div>
+
+    <aside class="nt-sidebar" aria-label="Navigasi Kader Posyandu">
+      <div class="nt-sidebar-brand">
+        <a href="/db-kader" class="nt-brand-link">
+          <span class="nt-brand-mark">
+            <img src="/img/only-logo.png" alt="Logo NutriTumbuh">
+          </span>
+          <span class="nt-brand-text">NutriTumbuh</span>
+        </a>
+        <span class="nt-role-tag">Kader</span>
+      </div>
+
+      <nav class="nt-sidebar-nav">
+        <div class="nt-nav-section">
+          <span class="nt-nav-label">Pemantauan Wilayah</span>
+          <a href="#dashboard" class="nt-nav-link nav-item active" data-page="dashboard">
+            <x-icon name="grid" />
+            <span>Dashboard Wilayah</span>
+          </a>
+          <a href="#history" class="nt-nav-link nav-item" data-page="history">
+            <x-icon name="users" />
+            <span>Data Balita</span>
+          </a>
+          <a href="/perhatian-kader" class="nt-nav-link">
+            <x-icon name="alert-circle" />
+            <span>Perlu Perhatian</span>
+          </a>
+          <a href="/ukur-kader" class="nt-nav-link">
+            <x-icon name="ruler" />
+            <span>Catat Pengukuran</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nt-sidebar-footer">
+        <button type="button" class="nt-sidebar-logout" data-logout>
+          <x-icon name="logout" />
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="nt-main">
+      <header class="nt-topbar">
+        <div class="nt-topbar-left">
+          <button type="button" class="nt-menu-btn" data-shell-toggle aria-label="Buka menu navigasi">
+            <x-icon name="menu" />
+          </button>
+          <div class="nt-topbar-heading">
+            <span class="nt-topbar-title">Dashboard Kader Posyandu</span>
+            <span class="nt-topbar-sub">Pemantauan status gizi balita, tren prevalensi, dan tindak lanjut wilayah</span>
+          </div>
+        </div>
+        <div class="nt-topbar-right">
+          <a href="/ukur-kader" class="nt-btn nt-btn--primary nt-btn--sm kader-topbar-cta hidden sm:inline-flex">
+            <x-icon name="plus" />
+            <span>Catat Pengukuran</span>
+          </a>
+          <div class="profile profile-account">
+            <button type="button" class="avatar-initial avatar-sm profile-avatar-btn" id="avatar-kader" data-profile-trigger aria-label="Buka informasi profil akun">?</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="nt-workspace dashboard-content">
+        <!-- HALAMAN DASHBOARD -->
+        <div id="dashboard-page" class="page-content active space-y-6">
+          <section class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5D43]">Posyandu &amp; Wilayah Binaan</p>
+              <h1 class="mt-1 font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#13201B]">Ringkasan Wilayah Binaan</h1>
+              <p class="mt-1 text-sm text-[#5D6D66]">Distribusi kategori pemantauan antropometri dan daftar anak yang membutuhkan tindak lanjut.</p>
+            </div>
+            <div class="nt-glass-subtle w-full md:w-80 flex items-center rounded-xl px-3.5 focus-within:border-[#0B5D43] focus-within:ring-2 focus-within:ring-[#0B5D43]/15">
+              <span class="text-[#5D6D66] mr-2.5 flex items-center"><x-icon name="search" /></span>
+              <input type="text" id="search-input" placeholder="Cari nama anak atau orang tua..." aria-label="Cari anak binaan" class="w-full border-0 bg-transparent py-2.5 text-sm text-[#13201B] placeholder:text-[#5D6D66]/70 outline-none">
+            </div>
+          </section>
+
+          <!-- Unified 4-Column Liquid Glass KPI Ribbon -->
+          <section class="nt-glass-card overflow-hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#0F4834]/10">
+              <div class="p-5">
+                <div class="flex items-center justify-between text-xs font-semibold text-[#5D6D66]">
+                  <span>Total Anak Binaan</span>
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-[#0B5D43]/10 text-[#0B5D43]"><x-icon name="users" /></span>
+                </div>
+                <p class="mt-2 font-mono text-3xl font-bold text-[#13201B] tracking-tight" id="total-anak">0</p>
+                <p class="mt-1 text-xs text-[#5D6D66]">Terdaftar di wilayah</p>
+              </div>
+
+              <div class="p-5">
+                <div class="flex items-center justify-between text-xs font-semibold text-emerald-800">
+                  <span>Normal / Risiko Rendah</span>
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-emerald-600/10 text-emerald-700"><x-icon name="check-circle" /></span>
+                </div>
+                <p class="mt-2 font-mono text-3xl font-bold text-emerald-700 tracking-tight" id="gizi-baik">0</p>
+                <p class="mt-1 text-xs text-[#5D6D66]">Pertumbuhan sesuai kurva WHO</p>
+              </div>
+
+              <div class="p-5">
+                <div class="flex items-center justify-between text-xs font-semibold text-amber-800">
+                  <span>Perlu Pemantauan</span>
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-amber-500/15 text-amber-700"><x-icon name="alert-circle" /></span>
+                </div>
+                <p class="mt-2 font-mono text-3xl font-bold text-amber-700 tracking-tight" id="gizi-kurang">0</p>
+                <p class="mt-1 text-xs text-[#5D6D66]">Pemantauan intensif bulanan</p>
+              </div>
+
+              <div class="p-5">
+                <div class="flex items-center justify-between text-xs font-semibold text-red-800">
+                  <span>Perlu Rujukan</span>
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-red-600/10 text-red-600"><x-icon name="warn" /></span>
+                </div>
+                <p class="mt-2 font-mono text-3xl font-bold text-red-600 tracking-tight" id="gizi-buruk">0</p>
+                <p class="mt-1 text-xs text-[#5D6D66]">Tindak lanjut ke puskesmas</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Asymmetric Analytics Canvas (8 cols + 4 cols) -->
+          <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+            <div class="xl:col-span-8 nt-glass-card p-5 sm:p-6 flex flex-col">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#0F4834]/10 mb-4">
+                <div>
+                  <h3 class="font-display text-base font-bold text-[#13201B]">Prevalensi Perlu Perhatian</h3>
+                  <p class="text-xs text-[#5D6D66] mt-0.5">Proporsi kategori Perlu Pemantauan dan Perlu Rujukan tiap bulan</p>
+                </div>
+                <div class="badge-neutral nt-glass-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-mono font-medium text-[#34443D]" id="trend-badge">
+                  <x-icon name="chart" />
+                  <span id="trend-text">Memuat data...</span>
+                </div>
+              </div>
+              <div class="trend-graph-placeholder flex-1 min-h-[240px] relative">
+                <div class="trend-graph-inner h-[250px] relative">
+                  <canvas id="trendChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="xl:col-span-4 nt-glass-card p-5 sm:p-6 flex flex-col justify-between">
+              <div class="pb-4 border-b border-[#0F4834]/10">
+                <h3 class="font-display text-base font-bold text-[#13201B]">Distribusi Kategori</h3>
+                <p class="text-xs text-[#5D6D66] mt-0.5">Proporsi anak terukur saat ini</p>
+              </div>
+
+              <div class="donut-chart-container my-auto pt-4 flex flex-col items-center gap-5">
+                <div class="donut-chart relative w-44 h-44 flex items-center justify-center" id="donutChart">
+                  <canvas id="donut-canvas"></canvas>
+                  <div class="donut-inner pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="donut-total font-mono text-2xl font-bold text-[#13201B]" id="donut-total">0</span>
+                    <span class="donut-label text-[11px] font-medium uppercase tracking-wider text-[#5D6D66]">Terukur</span>
+                  </div>
+                </div>
+                <div class="chart-legend w-full space-y-2 border-t border-[#0F4834]/10 pt-4" id="chart-legend"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- High-Density Monitoring Table -->
+          <section class="nt-glass-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#0F4834]/10 flex flex-wrap items-center justify-between gap-3 bg-[#F4F8F5]/65">
+              <div>
+                <h2 class="font-display text-base font-bold text-[#13201B]">Daftar Balita Wilayah</h2>
+                <p class="text-xs text-[#5D6D66] mt-0.5">Klik baris untuk membuka logbook pertumbuhan dan asupan harian anak</p>
+              </div>
+              <a href="/perhatian-kader" class="nt-btn nt-btn--secondary nt-btn--sm">
+                <span>Fokus Perlu Perhatian</span>
+                <x-icon name="arrow-right" />
+              </a>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="data-table w-full text-left border-collapse">
+                <thead>
+                  <tr>
+                    <th>Nama Balita</th>
+                    <th>Usia / JK</th>
+                    <th>Nama Orang Tua</th>
+                    <th>Wilayah Dusun</th>
+                    <th>Kategori Pemantauan</th>
+                    <th class="text-right">Tindakan Cepat</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body">
+                  <tr>
+                    <td colspan="6" class="table-empty-cell">Memuat data...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- HALAMAN DATA BALITA -->
+        <div id="history-page" class="page-content space-y-6">
+          <section class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5D43]">Arsip Wilayah</p>
+              <h1 class="mt-1 font-display text-2xl font-bold tracking-tight text-[#13201B]">Data Balita Terkini</h1>
+              <p class="mt-1 text-sm text-[#5D6D66]">Riwayat pencatatan antropometri seluruh balita di wilayah binaan</p>
+            </div>
+            <div class="nt-glass-subtle w-full md:w-80 flex items-center rounded-xl px-3.5 focus-within:border-[#0B5D43] focus-within:ring-2 focus-within:ring-[#0B5D43]/15">
+              <span class="text-[#5D6D66] mr-2.5 flex items-center"><x-icon name="search" /></span>
+              <input type="text" id="history-search-input" placeholder="Cari nama balita..." aria-label="Cari riwayat balita" class="w-full border-0 bg-transparent py-2.5 text-sm text-[#13201B] placeholder:text-[#5D6D66]/70 outline-none">
+            </div>
+          </section>
+
+          <section class="nt-glass-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="data-table history-table w-full text-left border-collapse">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Usia (Bulan)</th>
+                    <th>Pencatatan Terakhir</th>
+                    <th>Status Pemantauan</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Glass Mobile Dock -->
+    <nav class="nt-mobile-dock" aria-label="Navigasi cepat kader">
+      <a href="#dashboard" class="nt-dock-item nav-item active" data-page="dashboard">
+        <x-icon name="grid" />
+        <span>Wilayah</span>
+      </a>
+      <a href="#history" class="nt-dock-item nav-item" data-page="history">
+        <x-icon name="users" />
+        <span>Balita</span>
+      </a>
+      <a href="/perhatian-kader" class="nt-dock-item">
+        <x-icon name="alert-circle" />
+        <span>Perhatian</span>
+      </a>
+      <a href="/ukur-kader" class="nt-dock-item">
+        <x-icon name="ruler" />
+        <span>Catat Ukur</span>
+      </a>
+    </nav>
+  </div>
+
+  @vite(['resources/js/api.js'])
+  @vite(['resources/js/profile-menu.js'])
+  @vite(['resources/js/db-kader.js'])
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tinjauan Data Orang Tua - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/review-ortu.css'])
+  @vite(['resources/js/api.js'])
+</head>
+<body class="nt-atmosphere text-[#13201B] antialiased">
+  <div class="min-h-screen p-4 sm:p-6 lg:grid lg:grid-cols-12 lg:gap-6 lg:p-6">
+    <!-- Left Frosted Emerald Glass Onboarding Step Rail -->
+    <aside class="nt-glass-rail mb-4 flex flex-col justify-between rounded-[24px] p-7 text-white shadow-[0_24px_54px_rgba(11,29,22,0.18)] lg:col-span-4 lg:mb-0 lg:p-10">
+      <div>
+        <a href="/" class="inline-flex items-center gap-3 text-white no-underline">
+          <span class="grid h-8 w-8 place-items-center rounded-xl border border-white/20 bg-white/12 text-emerald-200">
+            <x-icon name="sprout" />
+          </span>
+          <span class="font-display text-lg font-bold tracking-tight">NutriTumbuh</span>
+        </a>
+
+        <div class="mt-8 lg:mt-10">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300/85">Pendaftaran Orang Tua</p>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white">Tinjauan Akhir</h2>
+          <p class="mt-2 text-sm leading-relaxed text-emerald-100/80">Periksa kembali identitas wali, profil anak, serta hasil pengukuran awal sebelum akun diaktifkan.</p>
+        </div>
+
+        <ol class="mt-8 space-y-4 lg:mt-10 lg:space-y-5">
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400/20 border border-emerald-400/50 text-emerald-300"><x-icon name="check" /></span>
+            <div>
+              <p class="text-sm font-medium text-emerald-100">Data Diri Orang Tua</p>
+              <p class="text-xs text-emerald-200/75">Selesai diisi</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400/20 border border-emerald-400/50 text-emerald-300"><x-icon name="check" /></span>
+            <div>
+              <p class="text-sm font-medium text-emerald-100">Data Diri Anak</p>
+              <p class="text-xs text-emerald-200/75">Selesai diisi</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400/20 border border-emerald-400/50 text-emerald-300"><x-icon name="check" /></span>
+            <div>
+              <p class="text-sm font-medium text-emerald-100">Data Pertumbuhan Anak</p>
+              <p class="text-xs text-emerald-200/75">Selesai diisi</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400 text-xs font-bold text-[#062018] font-mono shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]">4</span>
+            <div>
+              <p class="text-sm font-semibold text-white">Tinjauan &amp; Aktivasi</p>
+              <p class="text-xs text-emerald-200/80">Konfirmasi data sebelum masuk portal</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="hidden lg:block pt-8 border-t border-white/12 text-xs text-emerald-100/65 leading-relaxed">
+        Setelah disimpan, akun Anda langsung terhubung ke portal pemantauan harian dan grafik standar WHO.
+      </div>
+    </aside>
+
+    <!-- Right Frosted Glass Review Workspace -->
+    <main class="nt-glass-card flex flex-col justify-center px-6 py-8 sm:px-10 lg:col-span-8 lg:px-14 lg:py-12">
+      <div class="max-w-2xl w-full mx-auto space-y-6">
+        <div class="pb-5 border-b border-[#0F4834]/12">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5D43]">Langkah 4 dari 4</p>
+          <h1 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#13201B]">Tinjauan Data Pendaftaran</h1>
+          <p class="mt-1.5 text-sm text-[#5D6D66]">Pastikan seluruh data sudah sesuai sebelum menyimpan profil ke sistem.</p>
+        </div>
+
+        <!-- Section 1: Data Wali -->
+        <section class="nt-glass-subtle rounded-2xl overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#0F4834]/10">
+            <div class="flex items-center gap-2.5">
+              <span class="text-[#0B5D43]"><x-icon name="user" /></span>
+              <h2 class="text-sm font-semibold text-[#13201B]">Data Diri Pengguna / Wali</h2>
+            </div>
+            <a href="/data-ortu" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5D43] hover:underline no-underline">
+              <x-icon name="edit" /> Ubah Data Diri
+            </a>
+          </div>
+          <dl class="divide-y divide-[#0F4834]/10 text-sm bg-white/70">
+            <div class="flex items-center justify-between gap-4 px-5 py-3">
+              <dt class="text-[#5D6D66]">Nama Lengkap</dt>
+              <dd class="font-semibold text-[#13201B] text-right" id="review-nama-ortu">-</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-5 py-3">
+              <dt class="text-[#5D6D66]">Tanggal Lahir</dt>
+              <dd class="font-medium text-[#34443D] text-right" id="review-tgl-ortu">-</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4 px-5 py-3">
+              <dt class="text-[#5D6D66] shrink-0">Alamat Tinggal</dt>
+              <dd class="font-medium text-[#34443D] text-right" id="review-alamat-ortu">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Section 2: Data Anak & Antropometri -->
+        <section class="nt-glass-subtle rounded-2xl overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#0F4834]/10">
+            <div class="flex items-center gap-2.5">
+              <span class="text-[#0B5D43]"><x-icon name="baby" /></span>
+              <h2 class="text-sm font-semibold text-[#13201B]">Data Anak &amp; Pengukuran Fisik</h2>
+            </div>
+            <a href="/data-dirianak" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5D43] hover:underline no-underline">
+              <x-icon name="edit" /> Ubah Data Anak
+            </a>
+          </div>
+
+          <div class="p-5 space-y-5 bg-white/70">
+            <div class="flex items-center gap-4">
+              <div class="avatar-initial avatar-md shrink-0" id="review-avatar-anak">?</div>
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-[#13201B] truncate" id="review-nama-anak">-</h3>
+                <p class="mt-0.5 text-xs font-medium text-[#5D6D66] flex flex-wrap items-center gap-x-2">
+                  <span id="review-gender-anak">-</span>
+                  <span>&middot;</span>
+                  <span id="review-tgl-anak">-</span>
+                  <span>&middot;</span>
+                  <span class="text-[#0B5D43] font-semibold" id="review-usia-anak">-</span>
+                </p>
+                <p class="mt-1.5 text-xs text-[#34443D]">Alergi / pantangan: <strong class="text-[#13201B]" id="review-alergi-anak">Tidak ada</strong></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 divide-x divide-[#0F4834]/10 rounded-xl border border-[#0F4834]/12 bg-white">
+              <div class="p-4">
+                <div class="flex items-center justify-between text-xs font-medium text-[#5D6D66]">
+                  <span>Tinggi Badan</span>
+                  <x-icon name="ruler" />
+                </div>
+                <p class="mt-1.5 font-mono text-2xl font-bold text-[#13201B]">
+                  <span id="review-tinggi">-</span> <span class="text-xs font-sans font-semibold text-[#5D6D66]">cm</span>
+                </p>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between text-xs font-medium text-[#5D6D66]">
+                  <span>Berat Badan</span>
+                  <x-icon name="scale" />
+                </div>
+                <p class="mt-1.5 font-mono text-2xl font-bold text-[#13201B]">
+                  <span id="review-berat">-</span> <span class="text-xs font-sans font-semibold text-[#5D6D66]">kg</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p id="review-error" class="nt-alert nt-alert--danger" style="display:none;white-space:pre-line;" role="alert"></p>
+
+        <div class="pt-4 border-t border-[#0F4834]/12 flex items-center justify-between gap-4">
+          <button type="button" class="nt-btn nt-btn--secondary" id="btn-kembali">
+            <x-icon name="arrow-left" /> Kembali
+          </button>
+          <button type="button" class="nt-btn nt-btn--primary" id="btn-simpan">
+            Simpan &amp; Lanjutkan <x-icon name="arrow-right" />
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dataOrtu = JSON.parse(sessionStorage.getItem('ortuDataStep1'));
+      const dataAnak = JSON.parse(sessionStorage.getItem('anakDataStep2'));
+      const dataPertumbuhan = JSON.parse(sessionStorage.getItem('pertumbuhanDataStep3'));
+
+      if (!dataOrtu || !dataAnak || !dataPertumbuhan) {
+        window.location.href = '/data-ortu';
+        return;
+      }
+
+      document.getElementById('review-nama-ortu').textContent = dataOrtu.namaLengkap;
+
+      const dateOrtu = new Date(dataOrtu.tanggalLahir);
+      const options = { day: 'numeric', month: 'long', year: 'numeric' };
+      const formattedDateOrtu = dateOrtu.toLocaleDateString('id-ID', options);
+
+      const today = new Date();
+      let ageOrtu = today.getFullYear() - dateOrtu.getFullYear();
+      const monthDiffOrtu = today.getMonth() - dateOrtu.getMonth();
+      if (monthDiffOrtu < 0 || (monthDiffOrtu === 0 && today.getDate() < dateOrtu.getDate())) {
+        ageOrtu--;
+      }
+      document.getElementById('review-tgl-ortu').textContent = `${formattedDateOrtu} (${ageOrtu} Tahun)`;
+      document.getElementById('review-alamat-ortu').textContent = dataOrtu.alamat;
+
+      document.getElementById('review-nama-anak').textContent = dataAnak.namaAnak;
+      const avAnak = document.getElementById('review-avatar-anak');
+      if (avAnak && dataAnak.namaAnak) {
+        avAnak.textContent = dataAnak.namaAnak.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+      }
+      document.getElementById('review-gender-anak').textContent = dataAnak.jenisKelamin;
+
+      const dateAnak = new Date(dataAnak.tanggalLahirAnak);
+      const formattedDateAnak = dateAnak.toLocaleDateString('id-ID', options);
+      document.getElementById('review-tgl-anak').textContent = formattedDateAnak;
+
+      let years = today.getFullYear() - dateAnak.getFullYear();
+      let months = today.getMonth() - dateAnak.getMonth();
+      if (months < 0 || (months === 0 && today.getDate() < dateAnak.getDate())) {
+        years--;
+        months += 12;
+      }
+      document.getElementById('review-usia-anak').textContent = `Usia ${years} Th ${months} Bln`;
+
+      const alergiAnak = Array.isArray(dataAnak.pantangan) ? dataAnak.pantangan : [];
+      document.getElementById('review-alergi-anak').textContent = alergiAnak.length
+        ? alergiAnak.map((item) => item.alergen).filter(Boolean).join(', ')
+        : 'Tidak ada';
+
+      document.getElementById('review-tinggi').textContent = dataPertumbuhan.tinggiBadan;
+      document.getElementById('review-berat').textContent = dataPertumbuhan.beratBadan;
+
+      document.getElementById('btn-kembali').addEventListener('click', () => {
+        window.location.href = '/data-pertumbuhan';
+      });
+
+      const btnSimpan = document.getElementById('btn-simpan');
+      btnSimpan.addEventListener('click', async () => {
+        const originalText = btnSimpan.innerHTML;
+        const resetBtn = () => {
+          btnSimpan.innerHTML = originalText;
+          btnSimpan.disabled = false;
+          btnSimpan.style.opacity = '1';
+        };
+
+        const errBox = document.getElementById('review-error');
+        if (errBox) errBox.style.display = 'none';
+
+        const regAkun = JSON.parse(sessionStorage.getItem('regAkun') || 'null');
+        if (!regAkun || !regAkun.email || !regAkun.password) {
+          window.location.href = '/daftar';
+          return;
+        }
+
+        btnSimpan.innerHTML = 'Menyimpan data...';
+        btnSimpan.disabled = true;
+        btnSimpan.style.opacity = '0.7';
+
+        try {
+          try {
+            await window.NutriApi.register({
+              nama: dataOrtu.namaLengkap,
+              email: regAkun.email,
+              password: regAkun.password,
+              role: 'orang_tua',
+              wilayah_posyandu: dataOrtu.wilayahPosyandu,
+              no_telp: dataOrtu.noTelp || undefined,
+              consent_approved: true,
+            });
+          } catch (err) {
+            if (!(err && err.error_code === 'VALIDATION_ERROR' && err.errors && err.errors.email)) throw err;
+          }
+
+          await window.NutriApi.login(regAkun.email, regAkun.password);
+
+          const jk = (dataAnak.jenisKelamin || '').toLowerCase().startsWith('laki') ? 'L' : 'P';
+          const anak = await window.NutriApi.anakCreate({
+            nama: dataAnak.namaAnak,
+            tanggal_lahir: dataAnak.tanggalLahirAnak,
+            jenis_kelamin: jk,
+            alamat: dataAnak.alamatAnak || undefined,
+            pantangan: Array.isArray(dataAnak.pantangan) ? dataAnak.pantangan : [],
+          });
+
+          const hariIni = new Date();
+          const today = `${hariIni.getFullYear()}-${String(hariIni.getMonth() + 1).padStart(2, '0')}-${String(hariIni.getDate()).padStart(2, '0')}`;
+          await window.NutriApi.ukurCreate(anak.anak_id, {
+            berat_badan_kg: Number(dataPertumbuhan.beratBadan),
+            tinggi_badan_cm: Number(dataPertumbuhan.tinggiBadan),
+            tanggal_ukur: today,
+          });
+
+          ['regAkun', 'ortuDataStep1', 'anakDataStep2', 'pertumbuhanDataStep3', 'registrationComplete']
+            .forEach((k) => sessionStorage.removeItem(k));
+          sessionStorage.setItem('lastAnakId', anak.anak_id);
+
+          window.location.href = '/db-ortu';
+        } catch (err) {
+          resetBtn();
+          if (errBox) {
+            errBox.textContent = pesanGalat(err);
+            errBox.style.display = 'flex';
+          }
+        }
+      });
+
+      function pesanGalat(err) {
+        if (!err || !err.error_code) return 'Penyimpanan gagal. Periksa koneksi lalu coba lagi.';
+        if (err.error_code === 'CONSENT_REQUIRED') return 'Pendaftaran memerlukan persetujuan pengolahan data.';
+        if (err.error_code === 'VALIDATION_ERROR' && err.errors) {
+          const det = Object.entries(err.errors).map(([k, v]) => `${k}: ${[].concat(v).join(', ')}`).join('\n');
+          return `Data belum valid:\n${det}`;
+        }
+        return err.message || 'Penyimpanan gagal. Coba lagi.';
+      }
+    });
+  </script>
+</body>
+</html>

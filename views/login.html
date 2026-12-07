@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="description" content="Masuk ke akun NutriTumbuh">
+  <title>Masuk | NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/login.css'])
+  @vite(['resources/js/api.js'])
+</head>
+<body class="nt-atmosphere text-[#13201B] antialiased">
+  <main class="min-h-screen p-4 sm:p-6 lg:grid lg:grid-cols-12 lg:gap-6 lg:p-6" aria-labelledby="page-title">
+    <!-- Left Liquid Glass Form Sheet -->
+    <section class="nt-glass-card flex flex-col justify-between p-6 sm:p-10 lg:col-span-6 lg:p-12" aria-label="Form masuk NutriTumbuh">
+      <div class="flex items-center justify-between">
+        <a href="/" class="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#13201B]">
+          <span class="nt-brand-mark">
+            <x-icon name="sprout" />
+          </span>
+          <span>NutriTumbuh</span>
+        </a>
+        <a href="/" class="nt-btn nt-btn--secondary nt-btn--sm">
+          <x-icon name="arrow-left" />
+          <span>Beranda</span>
+        </a>
+      </div>
+
+      <div class="mx-auto my-8 w-full max-w-md space-y-6">
+        <header class="space-y-2">
+          <p class="text-xs font-semibold tracking-wide text-[#0B5D43]">Portal Pemantauan Gizi</p>
+          <h1 class="font-display text-3xl font-bold tracking-tight text-[#13201B]" id="page-title">Masuk ke Akun Anda</h1>
+          <p class="text-sm leading-relaxed text-[#34443D]">Kelola asupan harian, evaluasi Z-Score WHO, dan pantau perkembangan balita.</p>
+        </header>
+
+        <form class="space-y-4" id="login-form" action="" method="post" novalidate>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-semibold text-[#34443D]" for="input-1">Email</label>
+            <div class="nt-input-wrap">
+              <span class="nt-input-icon"><x-icon name="mail" /></span>
+              <input
+                class="nt-input nt-input--with-icon h-11"
+                placeholder="contoh@email.com"
+                type="email"
+                id="input-1"
+                name="email"
+                autocomplete="username"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-[#34443D]" for="password">Kata Sandi</label>
+              <a class="text-xs font-semibold text-[#0B5D43] hover:underline" href="#demo-accounts-box">Pilih akun demo</a>
+            </div>
+            <div class="relative flex items-center">
+              <span class="nt-input-icon"><x-icon name="lock" /></span>
+              <input
+                class="nt-input nt-input--with-icon h-11 pr-11"
+                placeholder="Minimal 8 karakter"
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                minlength="8"
+                required
+              >
+              <button
+                class="button absolute right-2 grid h-8 w-8 place-items-center rounded-lg text-[#5D6D66] transition-colors hover:bg-[#0B5D43]/10 hover:text-[#13201B]"
+                type="button"
+                aria-label="Tampilkan kata sandi"
+                aria-controls="password"
+                aria-pressed="false"
+              >
+                <span data-eye-open><x-icon name="eye" /></span>
+                <span data-eye-closed hidden><x-icon name="eye-off" /></span>
+              </button>
+            </div>
+          </div>
+
+          <p id="login-error" class="nt-alert nt-alert--danger" style="display:none;" role="alert"></p>
+
+          <button class="nt-btn nt-btn--primary h-11 w-full" type="submit" id="btn-masuk">
+            <span>Masuk ke Dashboard</span>
+            <x-icon name="arrow-right" />
+          </button>
+        </form>
+
+        <!-- Demo Accounts Selector -->
+        <aside class="nt-glass-subtle rounded-2xl p-4" id="demo-accounts-box" aria-label="Akun demo untuk dicoba">
+          <p class="mb-3 text-xs font-semibold text-[#34443D]">Akun Demo Cepat (klik Pakai untuk mengisi otomatis)</p>
+          <div class="divide-y divide-[#0F4834]/10 overflow-hidden rounded-xl border border-[#0F4834]/12 bg-white/90">
+            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-[#13201B]">Orang Tua</p>
+                <p class="truncate font-mono text-[11px] text-[#5D6D66]">ortu@gizi.local · OrtuGizi123</p>
+              </div>
+              <button type="button" class="demo-account-btn nt-btn nt-btn--secondary nt-btn--sm" data-demo-email="ortu@gizi.local" data-demo-password="OrtuGizi123">Pakai</button>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-[#13201B]">Kader Posyandu</p>
+                <p class="truncate font-mono text-[11px] text-[#5D6D66]">kader@gizi.local · KaderGizi123</p>
+              </div>
+              <button type="button" class="demo-account-btn nt-btn nt-btn--secondary nt-btn--sm" data-demo-email="kader@gizi.local" data-demo-password="KaderGizi123">Pakai</button>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-[#13201B]">Admin Referensi</p>
+                <p class="truncate font-mono text-[11px] text-[#5D6D66]">admin@gizi.local · AdminGizi123</p>
+              </div>
+              <button type="button" class="demo-account-btn nt-btn nt-btn--secondary nt-btn--sm" data-demo-email="admin@gizi.local" data-demo-password="AdminGizi123">Pakai</button>
+            </div>
+          </div>
+        </aside>
+
+        <p class="text-center text-sm text-[#34443D]">
+          Belum memiliki akun? <a class="font-semibold text-[#0B5D43] hover:underline" href="/daftar">Daftar sekarang</a>
+        </p>
+      </div>
+
+      <p class="text-xs text-[#5D6D66]">NutriTumbuh · Sistem Monitoring Gizi Anak</p>
+    </section>
+
+    <!-- Right Frosted Glass Clinical Showcase -->
+    <aside class="relative hidden overflow-hidden rounded-[24px] border border-white/20 bg-[#0B2E23] shadow-[0_24px_54px_rgba(11,29,22,0.18)] lg:col-span-6 lg:flex" aria-label="Ringkasan platform NutriTumbuh">
+      <img
+        src="/src/assets/images/nutritumbuh_growth_care_1796606589494.jpg"
+        alt="Konsultasi pertumbuhan anak dan pemantauan gizi di posyandu"
+        class="h-full w-full object-cover opacity-90"
+        referrerpolicy="no-referrer"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-[#081F18]/90 via-[#081F18]/25 to-transparent"></div>
+      <div class="absolute inset-x-7 bottom-7 rounded-2xl border border-white/25 bg-[#09281E]/72 p-7 text-white backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
+        <p class="text-xs font-semibold tracking-wide text-emerald-300">WHO Permenkes 2/2020 · TKPI 2020</p>
+        <h2 class="mt-2 font-display text-2xl font-bold leading-snug text-balance">
+          Satu Platform Terukur untuk Orang Tua &amp; Kader Posyandu
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-emerald-50/85">
+          Pantau kurva pertumbuhan Z-Score, hitung pemenuhan energi serta mikronutrien harian, dan temukan menu MPASI yang aman dari alergen anak.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const passwordInput = document.getElementById("password");
+    const passwordToggle = document.querySelector(".button");
+    const eyeOpen = passwordToggle?.querySelector("[data-eye-open]");
+    const eyeClosed = passwordToggle?.querySelector("[data-eye-closed]");
+
+    passwordToggle.addEventListener("click", () => {
+      const isVisible = passwordInput.type === "text";
+      passwordInput.type = isVisible ? "password" : "text";
+      passwordToggle.setAttribute("aria-pressed", String(!isVisible));
+      passwordToggle.setAttribute(
+        "aria-label",
+        isVisible ? "Tampilkan kata sandi" : "Sembunyikan kata sandi"
+      );
+      if (eyeOpen && eyeClosed) {
+        eyeOpen.hidden = !isVisible;
+        eyeClosed.hidden = isVisible;
+      }
+    });
+
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const btnMasuk = document.getElementById("btn-masuk");
+
+    document.querySelectorAll(".demo-account-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("input-1").value = btn.dataset.demoEmail || "";
+        passwordInput.value = btn.dataset.demoPassword || "";
+        loginError.style.display = "none";
+      });
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.style.display = "none";
+
+      const email = document.getElementById("input-1").value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        loginError.textContent = "Email dan kata sandi wajib diisi.";
+        loginError.style.display = "block";
+        return;
+      }
+
+      const original = btnMasuk.innerHTML;
+      btnMasuk.textContent = "Memeriksa...";
+      btnMasuk.disabled = true;
+
+      try {
+        const data = await window.NutriApi.login(email, password);
+        if (data.role === "admin") window.location.href = "/admin-referensi";
+        else window.location.href = data.role === "kader" ? "/db-kader" : "/db-ortu";
+      } catch (err) {
+        if (err && err.error_code === "INVALID_CREDENTIALS") {
+          loginError.textContent = "Email atau kata sandi salah.";
+        } else if (err && err.error_code === "VALIDATION_ERROR") {
+          loginError.textContent = "Periksa kembali format email dan kata sandi.";
+        } else {
+          loginError.textContent = (err && err.message) || "Login gagal. Coba lagi.";
+        }
+        loginError.style.display = "block";
+        btnMasuk.innerHTML = original;
+        btnMasuk.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* Anthropometry Entry Workbench — Powered by Tailwind utilities in globals.css */
+#ukur-hasil a {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+}

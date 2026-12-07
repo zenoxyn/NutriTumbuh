@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Resep - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/resep-detail.css'])
+</head>
+<body>
+  <div class="nt-shell">
+    <div class="nt-shell-backdrop"></div>
+
+    <aside class="nt-sidebar" aria-label="Navigasi Orang Tua">
+      <div class="nt-sidebar-brand">
+        <a href="/db-ortu" class="nt-brand-link">
+          <span class="nt-brand-mark">
+            <img src="/img/only-logo.png" alt="Logo NutriTumbuh">
+          </span>
+          <span class="nt-brand-text">NutriTumbuh</span>
+        </a>
+        <span class="nt-role-tag">Orang Tua</span>
+      </div>
+
+      <nav class="nt-sidebar-nav">
+        <div class="nt-nav-section">
+          <span class="nt-nav-label">Menu Utama</span>
+          <a href="/db-ortu" class="nt-nav-link" data-page="dashboard">
+            <x-icon name="grid" />
+            <span>Dashboard</span>
+          </a>
+          <a href="/input-ortu" class="nt-nav-link active" data-page="input">
+            <x-icon name="sparkle" />
+            <span>Rekomendasi Menu</span>
+          </a>
+          <a href="/history-ortu" class="nt-nav-link" data-page="history">
+            <x-icon name="history" />
+            <span>Riwayat &amp; Grafik</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nt-sidebar-footer">
+        <button type="button" class="nt-sidebar-logout" data-logout>
+          <x-icon name="logout" />
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="nt-main">
+      <header class="nt-topbar">
+        <div class="nt-topbar-left">
+          <button type="button" class="nt-menu-btn" data-shell-toggle aria-label="Buka menu navigasi">
+            <x-icon name="menu" />
+          </button>
+          <div class="nt-topbar-heading">
+            <span class="nt-topbar-title">Detail Resep Gizi</span>
+            <span class="nt-topbar-sub">Komposisi bahan, estimasi nilai gizi per porsi, dan panduan memasak</span>
+          </div>
+        </div>
+        <div class="nt-topbar-right">
+          <div class="profile-ortu profile-account">
+            <button type="button" class="avatar-initial avatar-sm profile-avatar-btn" id="avatar-ortu" data-profile-trigger aria-label="Buka informasi profil akun">?</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="nt-workspace resep-content space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <a href="/input-ortu" class="nt-btn nt-btn--secondary nt-btn--sm">
+            <x-icon name="arrow-left" />
+            <span>Kembali ke Rekomendasi Menu</span>
+          </a>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5D43]">
+            <x-icon name="sparkle" /> Rekomendasi Gizi Terverifikasi
+          </span>
+        </div>
+
+        <!-- HEADER RESEP EDITORIAL GLASS SHEET -->
+        <section class="nt-glass-card overflow-hidden">
+          <div class="grid lg:grid-cols-12">
+            <div class="lg:col-span-4 bg-[#E9F1EC]/75 border-b lg:border-b-0 lg:border-r border-[#0F4834]/10 flex items-center justify-center p-8">
+              <img src="/img/placeholder-menu.svg" alt="Ilustrasi Menu" class="w-40 h-40 object-contain" id="resep-image">
+            </div>
+            <div class="lg:col-span-8 flex flex-col justify-between">
+              <div class="p-6 sm:p-7">
+                <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#13201B]" id="resep-title">Memuat Resep...</h1>
+                <p class="mt-2 text-sm leading-relaxed text-[#34443D]" id="resep-description">
+                  Menu ini disusun berdasarkan perhitungan gizi, riwayat tumbuh kembang balita Anda, dan ketersediaan bahan di rumah.
+                </p>
+                <div id="resep-peringatan" class="nt-alert nt-alert--warning mt-4" style="display:none;"></div>
+              </div>
+
+              <!-- 4-Column Divided Macro Spec Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-[#0F4834]/10 border-t border-[#0F4834]/10 bg-[#F4F8F5]/75">
+                <div class="px-5 py-3.5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5D6D66] flex items-center gap-1.5"><x-icon name="fire" /> Kalori</p>
+                  <p class="mt-1 font-mono text-sm font-bold text-[#13201B]" id="resep-kalori">-</p>
+                </div>
+                <div class="px-5 py-3.5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5D6D66] flex items-center gap-1.5"><x-icon name="timer" /> Waktu Masak</p>
+                  <p class="mt-1 font-mono text-sm font-bold text-[#13201B]" id="resep-waktu">-</p>
+                </div>
+                <div class="px-5 py-3.5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5D6D66] flex items-center gap-1.5"><x-icon name="chart" /> Kesulitan</p>
+                  <p class="mt-1 text-sm font-bold text-[#13201B]" id="resep-kesulitan">-</p>
+                </div>
+                <div class="px-5 py-3.5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5D6D66] flex items-center gap-1.5"><x-icon name="smile" /> Kategori</p>
+                  <p class="mt-1 text-sm font-bold text-[#13201B]" id="resep-kategori">-</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GRID KONTEN: BAHAN + GIZI -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <section class="nt-glass-card lg:col-span-6 p-6">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-[#0F4834]/10 mb-4">
+              <h2 class="font-display text-lg font-bold text-[#13201B]">Bahan yang Dibutuhkan</h2>
+              <span class="text-xs font-mono font-semibold text-[#0B5D43]" id="bahan-total">Total: - bahan</span>
+            </div>
+            <ul class="bahan-list divide-y divide-[#0F4834]/10" id="bahan-list"></ul>
+          </section>
+
+          <section class="nt-glass-card lg:col-span-6 p-6 space-y-5">
+            <div class="pb-4 border-b border-[#0F4834]/10">
+              <h2 class="font-display text-lg font-bold text-[#13201B]">Informasi Gizi per Porsi</h2>
+            </div>
+
+            <div class="gizi-list space-y-4" id="gizi-list">
+              <div class="gizi-item">
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <span class="font-medium text-[#34443D]">Energi</span>
+                  <span class="font-mono font-bold text-[#13201B] calorie" id="gizi-energi">-</span>
+                </div>
+                <div class="h-2 rounded-full bg-[#E1EAE4] overflow-hidden">
+                  <div class="gizi-bar-fill calorie h-full rounded-full bg-[#0B5D43] transition-all" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="gizi-item">
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <span class="font-medium text-[#34443D]">Protein</span>
+                  <span class="font-mono font-bold text-[#13201B] protein" id="gizi-protein">-</span>
+                </div>
+                <div class="h-2 rounded-full bg-[#E1EAE4] overflow-hidden">
+                  <div class="gizi-bar-fill protein h-full rounded-full bg-emerald-500 transition-all" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="gizi-item">
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <span class="font-medium text-[#34443D]">Karbohidrat</span>
+                  <span class="font-mono font-bold text-[#13201B] carb" id="gizi-karbo">-</span>
+                </div>
+                <div class="h-2 rounded-full bg-[#E1EAE4] overflow-hidden">
+                  <div class="gizi-bar-fill carb h-full rounded-full bg-amber-500 transition-all" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="gizi-item">
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <span class="font-medium text-[#34443D]">Lemak</span>
+                  <span class="font-mono font-bold text-[#13201B] fat" id="gizi-lemak">-</span>
+                </div>
+                <div class="h-2 rounded-full bg-[#E1EAE4] overflow-hidden">
+                  <div class="gizi-bar-fill fat h-full rounded-full bg-slate-500 transition-all" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nt-alert nt-alert--info flex items-start gap-2.5 text-xs">
+              <span class="shrink-0 mt-0.5"><x-icon name="info" /></span>
+              <span>Nilai gizi dihitung per porsi penyajian berdasarkan komposisi TKPI untuk mendukung pemenuhan AKG harian.</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- CARA MEMASAK -->
+        <section class="nt-glass-card p-6">
+          <h2 class="font-display text-lg font-bold text-[#13201B] pb-4 border-b border-[#0F4834]/10 mb-5">Cara Memasak</h2>
+          <div class="langkah-timeline space-y-4" id="langkah-timeline"></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="nt-mobile-dock" aria-label="Navigasi cepat mobile">
+      <a href="/db-ortu" class="nt-dock-item">
+        <x-icon name="grid" />
+        <span>Dashboard</span>
+      </a>
+      <a href="/input-ortu" class="nt-dock-item active">
+        <x-icon name="sparkle" />
+        <span>Menu</span>
+      </a>
+      <a href="/history-ortu" class="nt-dock-item">
+        <x-icon name="history" />
+        <span>Riwayat</span>
+      </a>
+    </nav>
+  </div>
+
+  @vite(['resources/js/api.js'])
+  @vite(['resources/js/profile-menu.js'])
+  @vite(['resources/js/resep-detail.js'])
+</body>
+</html>

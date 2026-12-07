@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catat Pengukuran - Kader NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/ukur-kader.css'])
+</head>
+<body>
+  <div class="nt-shell">
+    <div class="nt-shell-backdrop"></div>
+
+    <aside class="nt-sidebar" aria-label="Navigasi Kader Posyandu">
+      <div class="nt-sidebar-brand">
+        <a href="/db-kader" class="nt-brand-link">
+          <span class="nt-brand-mark">
+            <img src="/img/only-logo.png" alt="Logo NutriTumbuh">
+          </span>
+          <span class="nt-brand-text">NutriTumbuh</span>
+        </a>
+        <span class="nt-role-tag">Kader</span>
+      </div>
+
+      <nav class="nt-sidebar-nav">
+        <div class="nt-nav-section">
+          <span class="nt-nav-label">Pemantauan Wilayah</span>
+          <a href="/db-kader" class="nt-nav-link">
+            <x-icon name="grid" />
+            <span>Dashboard Wilayah</span>
+          </a>
+          <a href="/perhatian-kader" class="nt-nav-link">
+            <x-icon name="alert-circle" />
+            <span>Perlu Perhatian</span>
+          </a>
+          <a href="/ukur-kader" class="nt-nav-link active">
+            <x-icon name="ruler" />
+            <span>Catat Pengukuran</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nt-sidebar-footer">
+        <button type="button" class="nt-sidebar-logout" data-logout>
+          <x-icon name="logout" />
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="nt-main">
+      <header class="nt-topbar">
+        <div class="nt-topbar-left">
+          <button type="button" class="nt-menu-btn" data-shell-toggle aria-label="Buka menu navigasi">
+            <x-icon name="menu" />
+          </button>
+          <div class="nt-topbar-heading">
+            <span class="nt-topbar-title">Catat Pengukuran Antropometri</span>
+            <span class="nt-topbar-sub">Hasil evaluasi Z-Score WHO langsung tersinkronisasi ke akun orang tua</span>
+          </div>
+        </div>
+        <div class="nt-topbar-right">
+          <div class="profile profile-account">
+            <button type="button" class="avatar-initial avatar-sm profile-avatar-btn" id="avatar-kader" data-profile-trigger aria-label="Buka informasi profil akun">?</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="nt-workspace ukur-workspace">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 7 Cols: Liquid Glass Measurement Entry Form -->
+          <section class="lg:col-span-7 nt-glass-card p-6 sm:p-7">
+            <div class="pb-5 border-b border-[#0F4834]/10 mb-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5D43]">Input Posyandu</p>
+              <h1 class="mt-1 font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#13201B]">Catat Pengukuran Anak Binaan</h1>
+              <p class="mt-1 text-sm text-[#5D6D66]">Pilih balita dan masukkan hasil penimbangan terbaru sesuai posisi pengukuran standar WHO.</p>
+            </div>
+
+            <form class="space-y-5" id="form-ukur-kader">
+              <div>
+                <label class="block text-sm font-semibold text-[#34443D] mb-1.5" for="anak-select">Anak Binaan <span class="text-red-600">*</span></label>
+                <select id="anak-select" name="anak_id" required class="nt-select">
+                  <option value="">Memuat daftar anak...</option>
+                </select>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="nt-glass-subtle rounded-2xl p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-[#34443D]" for="tinggiBadan">Tinggi Badan</label>
+                    <span class="text-[#0B5D43]"><x-icon name="ruler" /></span>
+                  </div>
+                  <div class="flex items-baseline gap-2 border-b-2 border-[#0F4834]/20 focus-within:border-[#0B5D43] pb-1.5">
+                    <input type="number" id="tinggiBadan" name="tinggiBadan" placeholder="0.0" step="0.1" min="30" max="150" required class="w-full bg-transparent font-mono text-3xl font-bold text-[#13201B] outline-none placeholder:text-[#5D6D66]/40">
+                    <span class="text-sm font-semibold text-[#5D6D66]">cm</span>
+                  </div>
+                </div>
+
+                <div class="nt-glass-subtle rounded-2xl p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-[#34443D]" for="beratBadan">Berat Badan</label>
+                    <span class="text-[#0B5D43]"><x-icon name="scale" /></span>
+                  </div>
+                  <div class="flex items-baseline gap-2 border-b-2 border-[#0F4834]/20 focus-within:border-[#0B5D43] pb-1.5">
+                    <input type="number" id="beratBadan" name="beratBadan" placeholder="0.0" step="0.1" min="0.5" max="40" required class="w-full bg-transparent font-mono text-3xl font-bold text-[#13201B] outline-none placeholder:text-[#5D6D66]/40">
+                    <span class="text-sm font-semibold text-[#5D6D66]">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold text-[#34443D] mb-1.5" for="posisiUkur">Posisi Ukur <span class="text-red-600">*</span></label>
+                  <select id="posisiUkur" name="posisiUkur" required class="nt-select">
+                    <option value="">Pilih posisi ukur...</option>
+                    <option value="terlentang">Terlentang (tidur)</option>
+                    <option value="berdiri">Berdiri</option>
+                  </select>
+                  <span class="block mt-1 text-xs text-[#5D6D66]">Wajib diisi agar koreksi panjang/tinggi badan WHO tepat.</span>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-[#34443D] mb-1.5" for="tanggalUkur">Tanggal Ukur <span class="text-red-600">*</span></label>
+                  <input type="date" id="tanggalUkur" name="tanggalUkur" required class="nt-input">
+                </div>
+              </div>
+
+              <p id="ukur-error" class="nt-alert nt-alert--danger" style="display:none;" role="alert"></p>
+              <div id="ukur-hasil" style="display:none;" class="nt-alert nt-alert--success"></div>
+
+              <div class="pt-4 border-t border-[#0F4834]/10 flex items-center justify-between gap-3">
+                <button type="button" class="nt-btn nt-btn--secondary" id="btn-kembali">
+                  <x-icon name="arrow-left" /> Kembali
+                </button>
+                <button type="submit" class="nt-btn nt-btn--primary" id="btn-simpan">
+                  <x-icon name="check" /> Simpan Pengukuran
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right 5 Cols: Anthropometry Guidelines Glass Card -->
+          <aside class="lg:col-span-5 space-y-5">
+            <section class="nt-glass-card overflow-hidden">
+              <div class="border-t-2 border-t-[#0B5D43] p-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="grid h-8 w-8 place-items-center rounded-xl bg-[#0B5D43]/10 text-[#0B5D43]"><x-icon name="stethoscope" /></span>
+                  <h2 class="font-display text-base font-bold text-[#13201B]">Protokol Antropometri WHO</h2>
+                </div>
+                <div class="divide-y divide-[#0F4834]/10 text-sm">
+                  <div class="pb-3.5">
+                    <p class="font-semibold text-[#13201B]">Koreksi Posisi Ukur (&lt; 24 vs &ge; 24 Bulan)</p>
+                    <p class="mt-1 text-xs leading-relaxed text-[#5D6D66]">Anak usia di bawah 2 tahun diukur terlentang (panjang badan). Bila diukur berdiri, sistem otomatis mengoreksi +0,7 cm sesuai pedoman WHO.</p>
+                  </div>
+                  <div class="py-3.5">
+                    <p class="font-semibold text-[#13201B]">Indikator Z-Score Otomatis</p>
+                    <p class="mt-1 text-xs leading-relaxed text-[#5D6D66]">Setiap entri langsung menghitung Z-Score BB/U, TB/U, dan BB/TB secara presisi tanpa perlu tabel manual.</p>
+                  </div>
+                  <div class="pt-3.5">
+                    <p class="font-semibold text-[#13201B]">Klasifikasi Tindak Lanjut</p>
+                    <ul class="mt-2 space-y-2 text-xs text-[#34443D]">
+                      <li class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-600 shrink-0" aria-hidden="true"></span>
+                        <span><strong class="text-[#13201B]">Normal:</strong> Semua Z-Score &ge; -2 SD</span>
+                      </li>
+                      <li class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-amber-500 shrink-0" aria-hidden="true"></span>
+                        <span><strong class="text-[#13201B]">Perlu Pemantauan:</strong> Rentang -3 SD s.d. &lt; -2 SD</span>
+                      </li>
+                      <li class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-red-600 shrink-0" aria-hidden="true"></span>
+                        <span><strong class="text-[#13201B]">Perlu Rujukan:</strong> Di bawah -3 SD</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Glass Mobile Dock -->
+    <nav class="nt-mobile-dock" aria-label="Navigasi cepat kader">
+      <a href="/db-kader" class="nt-dock-item">
+        <x-icon name="grid" />
+        <span>Wilayah</span>
+      </a>
+      <a href="/perhatian-kader" class="nt-dock-item">
+        <x-icon name="alert-circle" />
+        <span>Perhatian</span>
+      </a>
+      <a href="/ukur-kader" class="nt-dock-item active">
+        <x-icon name="ruler" />
+        <span>Catat Ukur</span>
+      </a>
+    </nav>
+  </div>
+
+  @vite(['resources/js/api.js'])
+  @vite(['resources/js/profile-menu.js'])
+  @vite(['resources/js/ukur-kader.js'])
+</body>
+</html>

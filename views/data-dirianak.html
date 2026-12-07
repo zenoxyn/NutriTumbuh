@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Data Diri Anak - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/data-dirianak.css'])
+</head>
+<body class="nt-atmosphere text-[#13201B] antialiased">
+  <div class="min-h-screen p-4 sm:p-6 lg:grid lg:grid-cols-12 lg:gap-6 lg:p-6">
+    <!-- Left Frosted Emerald Glass Onboarding Step Rail -->
+    <aside class="nt-glass-rail mb-4 flex flex-col justify-between rounded-[24px] p-7 text-white shadow-[0_24px_54px_rgba(11,29,22,0.18)] lg:col-span-4 lg:mb-0 lg:p-10">
+      <div>
+        <a href="/" class="inline-flex items-center gap-3 text-white no-underline">
+          <span class="grid h-8 w-8 place-items-center rounded-xl border border-white/20 bg-white/12 text-emerald-200">
+            <x-icon name="sprout" />
+          </span>
+          <span class="font-display text-lg font-bold tracking-tight">NutriTumbuh</span>
+        </a>
+
+        <div class="mt-8 lg:mt-10">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300/85">Pendaftaran Orang Tua</p>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white">Profil Anak &amp; Alergi</h2>
+          <p class="mt-2 text-sm leading-relaxed text-emerald-100/80">Usia dan jenis kelamin anak menjadi dasar kurva WHO untuk menilai status BB/U, TB/U, dan BB/TB secara akurat.</p>
+        </div>
+
+        <ol class="mt-8 space-y-4 lg:mt-10 lg:space-y-5">
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400/20 border border-emerald-400/50 text-emerald-300">
+              <x-icon name="check" />
+            </span>
+            <div>
+              <p class="text-sm font-medium text-emerald-100">Data Diri Orang Tua</p>
+              <p class="text-xs text-emerald-200/75">Selesai diisi</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400 text-xs font-bold text-[#062018] font-mono shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]">2</span>
+            <div>
+              <p class="text-sm font-semibold text-white">Data Diri Anak</p>
+              <p class="text-xs text-emerald-200/80">Tanggal lahir, jenis kelamin &amp; alergi</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5 opacity-60">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] border border-white/25 text-xs font-semibold text-white font-mono">3</span>
+            <div>
+              <p class="text-sm font-medium text-white">Data Pertumbuhan Anak</p>
+              <p class="text-xs text-emerald-200/75">Baseline tinggi &amp; berat badan awal</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5 opacity-60">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] border border-white/25 text-xs font-semibold text-white font-mono">4</span>
+            <div>
+              <p class="text-sm font-medium text-white">Tinjauan &amp; Aktivasi</p>
+              <p class="text-xs text-emerald-200/75">Konfirmasi data sebelum masuk portal</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="hidden lg:block pt-8 border-t border-white/12 text-xs text-emerald-100/65 leading-relaxed">
+        Daftar pantangan otomatis menyaring menu MPASI dan rekomendasi pangan lokal agar aman dikonsumsi anak.
+      </div>
+    </aside>
+
+    <!-- Right Frosted Glass Form Workspace -->
+    <main class="nt-glass-card flex flex-col justify-center px-6 py-8 sm:px-10 lg:col-span-8 lg:px-14 lg:py-12">
+      <div class="max-w-2xl w-full mx-auto">
+        <div class="mb-7 pb-5 border-b border-[#0F4834]/12">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5D43]">Langkah 2 dari 4</p>
+          <h1 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#13201B]">Informasi Data Diri Anak</h1>
+          <p class="mt-1.5 text-sm text-[#5D6D66]">Masukkan data identitas anak dan riwayat alergi makanan bila ada.</p>
+        </div>
+
+        <form class="space-y-5" id="form-data-anak">
+          <div>
+            <label class="block text-sm font-semibold text-[#34443D] mb-1.5" for="namaAnak">Nama Lengkap Anak <span class="text-red-600">*</span></label>
+            <div class="nt-input-wrap">
+              <span class="nt-input-icon"><x-icon name="baby" /></span>
+              <input type="text" id="namaAnak" name="namaAnak" placeholder="Masukkan nama lengkap anak" required class="nt-input nt-input--with-icon">
+            </div>
+            <p class="mt-1.5 text-xs text-[#5D6D66]">Sesuai dengan Akta Kelahiran atau Kartu Keluarga.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-[#34443D] mb-1.5" for="tanggalLahirAnak">Tanggal Lahir <span class="text-red-600">*</span></label>
+              <div class="nt-input-wrap">
+                <span class="nt-input-icon"><x-icon name="calendar" /></span>
+                <input type="date" id="tanggalLahirAnak" name="tanggalLahirAnak" required class="nt-input nt-input--with-icon">
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-sm font-semibold text-[#34443D] mb-1.5">Jenis Kelamin <span class="text-red-600">*</span></span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="onboard-choice">
+                  <input type="radio" name="jenisKelamin" value="Laki-laki" required>
+                  <span class="onboard-choice-label">Laki-laki</span>
+                </label>
+                <label class="onboard-choice">
+                  <input type="radio" name="jenisKelamin" value="Perempuan" required>
+                  <span class="onboard-choice-label">Perempuan</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-[#34443D] mb-1.5" for="alamatAnak">Alamat Tempat Tinggal <span class="text-red-600">*</span></label>
+            <div class="nt-input-wrap">
+              <span class="nt-input-icon top-3.5 translate-y-0"><x-icon name="map-pin" /></span>
+              <textarea id="alamatAnak" name="alamatAnak" rows="3" placeholder="Masukkan alamat lengkap, RT/RW, Kelurahan, Kecamatan, Kota" required class="nt-textarea pl-10"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-sm font-semibold text-[#34443D] mb-2">Alergi / Pantangan Makanan</span>
+            <div id="alergi-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="telur"><span class="onboard-choice-label">Telur</span></label>
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="ikan"><span class="onboard-choice-label">Ikan</span></label>
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="udang/ebi"><span class="onboard-choice-label">Udang / Ebi</span></label>
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="susu sapi/olahannya"><span class="onboard-choice-label">Susu Sapi</span></label>
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="kedelai"><span class="onboard-choice-label">Kedelai</span></label>
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="gluten"><span class="onboard-choice-label">Gluten</span></label>
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="wijen"><span class="onboard-choice-label">Wijen</span></label>
+              <label class="onboard-choice"><input type="checkbox" name="alergi" value="kacang-kacangan"><span class="onboard-choice-label">Kacang</span></label>
+            </div>
+            <p class="mt-2 text-xs text-[#5D6D66]">Opsional. Dapat diperbarui kapan saja dari halaman dashboard.</p>
+          </div>
+
+          <div class="pt-4 border-t border-[#0F4834]/12 flex items-center justify-between gap-4">
+            <button type="button" class="nt-btn nt-btn--secondary" id="btn-kembali">
+              <x-icon name="arrow-left" /> Kembali
+            </button>
+            <button type="submit" class="nt-btn nt-btn--primary">
+              Lanjutkan <x-icon name="arrow-right" />
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const tgl = document.getElementById('tanggalLahirAnak');
+      if (tgl) {
+        const hariIni = new Date();
+        tgl.max = `${hariIni.getFullYear()}-${String(hariIni.getMonth() + 1).padStart(2, '0')}-${String(hariIni.getDate()).padStart(2, '0')}`;
+      }
+
+      const ortuData = sessionStorage.getItem('ortuDataStep1');
+      if (!ortuData) {
+        window.location.href = '/data-ortu';
+        return;
+      }
+
+      const savedAnak = JSON.parse(sessionStorage.getItem('anakDataStep2') || 'null');
+      if (savedAnak) {
+        if (savedAnak.namaAnak) document.getElementById('namaAnak').value = savedAnak.namaAnak;
+        if (savedAnak.tanggalLahirAnak) document.getElementById('tanggalLahirAnak').value = savedAnak.tanggalLahirAnak;
+        if (savedAnak.alamatAnak) document.getElementById('alamatAnak').value = savedAnak.alamatAnak;
+
+        if (savedAnak.jenisKelamin) {
+          const radioJk = document.querySelector(`input[name="jenisKelamin"][value="${savedAnak.jenisKelamin}"]`);
+          if (radioJk) radioJk.checked = true;
+        }
+
+        if (Array.isArray(savedAnak.pantangan)) {
+          const alergenList = savedAnak.pantangan.map(p => p.alergen);
+          document.querySelectorAll('input[name="alergi"]').forEach(chk => {
+            if (alergenList.includes(chk.value)) {
+              chk.checked = true;
+            }
+          });
+        }
+      }
+    });
+
+    document.getElementById('form-data-anak').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = {
+        namaAnak: document.getElementById('namaAnak').value,
+        tanggalLahirAnak: document.getElementById('tanggalLahirAnak').value,
+        jenisKelamin: document.querySelector('input[name="jenisKelamin"]:checked').value,
+        alamatAnak: document.getElementById('alamatAnak').value,
+        pantangan: Array.from(document.querySelectorAll('input[name="alergi"]:checked'))
+          .map((input) => ({ alergen: input.value, jenis: 'ALERGI' }))
+      };
+
+      sessionStorage.setItem('anakDataStep2', JSON.stringify(formData));
+      window.location.href = '/data-pertumbuhan';
+    });
+
+    document.getElementById('btn-kembali').addEventListener('click', function() {
+      window.location.href = '/data-ortu';
+    });
+  </script>
+</body>
+</html>

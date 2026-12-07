@@ -1,0 +1,25 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "tsx server.ts",
+        "start": "NODE_ENV=production tsx server.ts",
+        "lint": "tsc --noEmit",
+        "test:js": "node --test tests/js/*.test.js"
+    },
+    "devDependencies": {
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.6.11",
+        "chart.js": "^4.6.1",
+        "express": "^5.3.0",
+        "tailwindcss": "^4.3.5",
+        "tsx": "^4.23.15",
+        "typescript": "5.9.3"
+    }
+}

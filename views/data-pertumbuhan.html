@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Data Pertumbuhan Anak - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/data-pertumbuhan.css'])
+</head>
+<body class="nt-atmosphere text-[#13201B] antialiased">
+  <div class="min-h-screen p-4 sm:p-6 lg:grid lg:grid-cols-12 lg:gap-6 lg:p-6">
+    <!-- Left Frosted Emerald Glass Onboarding Step Rail -->
+    <aside class="nt-glass-rail mb-4 flex flex-col justify-between rounded-[24px] p-7 text-white shadow-[0_24px_54px_rgba(11,29,22,0.18)] lg:col-span-4 lg:mb-0 lg:p-10">
+      <div>
+        <a href="/" class="inline-flex items-center gap-3 text-white no-underline">
+          <span class="grid h-8 w-8 place-items-center rounded-xl border border-white/20 bg-white/12 text-emerald-200">
+            <x-icon name="sprout" />
+          </span>
+          <span class="font-display text-lg font-bold tracking-tight">NutriTumbuh</span>
+        </a>
+
+        <div class="mt-8 lg:mt-10">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300/85">Pendaftaran Orang Tua</p>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white">Baseline Antropometri</h2>
+          <p class="mt-2 text-sm leading-relaxed text-emerald-100/80">Pengukuran awal membantu sistem menghitung Z-Score BB/U dan TB/U sejak hari pertama anak dipantau.</p>
+        </div>
+
+        <ol class="mt-8 space-y-4 lg:mt-10 lg:space-y-5">
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400/20 border border-emerald-400/50 text-emerald-300">
+              <x-icon name="check" />
+            </span>
+            <div>
+              <p class="text-sm font-medium text-emerald-100">Data Diri Orang Tua</p>
+              <p class="text-xs text-emerald-200/75">Selesai diisi</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400/20 border border-emerald-400/50 text-emerald-300">
+              <x-icon name="check" />
+            </span>
+            <div>
+              <p class="text-sm font-medium text-emerald-100">Data Diri Anak</p>
+              <p class="text-xs text-emerald-200/75">Selesai diisi</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400 text-xs font-bold text-[#062018] font-mono shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]">3</span>
+            <div>
+              <p class="text-sm font-semibold text-white">Data Pertumbuhan Anak</p>
+              <p class="text-xs text-emerald-200/80">Baseline tinggi &amp; berat badan awal</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5 opacity-60">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] border border-white/25 text-xs font-semibold text-white font-mono">4</span>
+            <div>
+              <p class="text-sm font-medium text-white">Tinjauan &amp; Aktivasi</p>
+              <p class="text-xs text-emerald-200/75">Konfirmasi data sebelum masuk portal</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="hidden lg:block pt-8 border-t border-white/12 text-xs text-emerald-100/65 leading-relaxed">
+        Gunakan angka desimal hingga satu angka di belakang koma (contoh: 74.5 cm atau 9.2 kg) sesuai hasil timbangan terakhir.
+      </div>
+    </aside>
+
+    <!-- Right Frosted Glass Form Workspace -->
+    <main class="nt-glass-card flex flex-col justify-center px-6 py-8 sm:px-10 lg:col-span-8 lg:px-14 lg:py-12">
+      <div class="max-w-2xl w-full mx-auto">
+        <div class="mb-7 pb-5 border-b border-[#0F4834]/12">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5D43]">Langkah 3 dari 4</p>
+          <h1 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#13201B]">Informasi Data Pertumbuhan Anak</h1>
+          <p class="mt-1.5 text-sm text-[#5D6D66]">Masukkan tinggi dan berat badan anak sesuai pengukuran terbaru.</p>
+        </div>
+
+        <form class="space-y-6" id="form-data-pertumbuhan">
+          <div class="nt-glass-subtle flex items-start gap-3.5 rounded-2xl p-4">
+            <span class="mt-0.5 text-[#0B5D43] shrink-0"><x-icon name="sparkles" /></span>
+            <div>
+              <h3 class="text-sm font-semibold text-[#13201B]">Titik Awal Evaluasi Pertumbuhan WHO</h3>
+              <p class="mt-1 text-sm leading-relaxed text-[#34443D]">
+                Data awal ini menjadi acuan dasar untuk memantau tren kenaikan berat/tinggi badan, deteksi dini risiko stunting, serta menghitung target AKG harian anak.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="nt-glass-subtle rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-sm font-semibold text-[#13201B]" for="tinggiBadan">Tinggi / Panjang Badan <span class="text-red-600">*</span></label>
+                <span class="text-[#0B5D43]"><x-icon name="ruler" /></span>
+              </div>
+              <div class="flex items-baseline gap-2 border-b-2 border-[#0F4834]/20 focus-within:border-[#0B5D43] pb-2 transition-colors">
+                <input type="number" id="tinggiBadan" name="tinggiBadan" placeholder="0.0" step="0.1" min="0" max="200" required class="w-full bg-transparent font-mono text-3xl font-bold text-[#13201B] outline-none placeholder:text-slate-300">
+                <span class="text-sm font-semibold text-[#5D6D66]">cm</span>
+              </div>
+              <p class="mt-2.5 text-xs text-[#5D6D66]">Rentang normal anak 0–60 bln: 45–120 cm</p>
+            </div>
+
+            <div class="nt-glass-subtle rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-sm font-semibold text-[#13201B]" for="beratBadan">Berat Badan <span class="text-red-600">*</span></label>
+                <span class="text-[#0B5D43]"><x-icon name="scale" /></span>
+              </div>
+              <div class="flex items-baseline gap-2 border-b-2 border-[#0F4834]/20 focus-within:border-[#0B5D43] pb-2 transition-colors">
+                <input type="number" id="beratBadan" name="beratBadan" placeholder="0.0" step="0.1" min="0" max="100" required class="w-full bg-transparent font-mono text-3xl font-bold text-[#13201B] outline-none placeholder:text-slate-300">
+                <span class="text-sm font-semibold text-[#5D6D66]">kg</span>
+              </div>
+              <p class="mt-2.5 text-xs text-[#5D6D66]">Gunakan angka hasil penimbangan terkini</p>
+            </div>
+          </div>
+
+          <p id="pertumbuhan-error" class="nt-alert nt-alert--danger" style="display:none;" role="alert"></p>
+
+          <div class="pt-4 border-t border-[#0F4834]/12 flex items-center justify-between gap-4">
+            <button type="button" class="nt-btn nt-btn--secondary" id="btn-kembali">
+              <x-icon name="arrow-left" /> Kembali
+            </button>
+            <button type="submit" class="nt-btn nt-btn--primary">
+              Lanjutkan <x-icon name="arrow-right" />
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const ortuData = sessionStorage.getItem('ortuDataStep1');
+      const anakData = sessionStorage.getItem('anakDataStep2');
+
+      if (!ortuData || !anakData) {
+        window.location.href = '/data-ortu';
+        return;
+      }
+
+      const savedPertumbuhan = JSON.parse(sessionStorage.getItem('pertumbuhanDataStep3') || 'null');
+      if (savedPertumbuhan) {
+        if (savedPertumbuhan.tinggiBadan) document.getElementById('tinggiBadan').value = savedPertumbuhan.tinggiBadan;
+        if (savedPertumbuhan.beratBadan) document.getElementById('beratBadan').value = savedPertumbuhan.beratBadan;
+      }
+    });
+
+    document.getElementById('form-data-pertumbuhan').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('pertumbuhan-error');
+      if (errBox) errBox.style.display = 'none';
+
+      const tinggiBadan = parseFloat(document.getElementById('tinggiBadan').value);
+      const beratBadan = parseFloat(document.getElementById('beratBadan').value);
+
+      if (!Number.isFinite(tinggiBadan) || !Number.isFinite(beratBadan) || tinggiBadan <= 0 || beratBadan <= 0) {
+        if (errBox) {
+          errBox.textContent = 'Mohon masukkan nilai tinggi dan berat badan yang valid.';
+          errBox.style.display = 'flex';
+        }
+        return;
+      }
+
+      const formData = {
+        tinggiBadan: tinggiBadan,
+        beratBadan: beratBadan
+      };
+
+      sessionStorage.setItem('pertumbuhanDataStep3', JSON.stringify(formData));
+      window.location.href = '/review-ortu';
+    });
+
+    document.getElementById('btn-kembali').addEventListener('click', function() {
+      window.location.href = '/data-dirianak';
+    });
+  </script>
+</body>
+</html>

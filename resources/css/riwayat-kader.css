@@ -1,0 +1,302 @@
+/* Cadre Child Logbook Page — Liquid Glass Timeline, Monthly Carousel & Print Styles */
+
+.status-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.status-value .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #16a34a;
+}
+
+.status-value.baik {
+  background: var(--accent-soft);
+  border-color: rgba(11, 93, 67, 0.25);
+  color: var(--accent-hover);
+}
+
+.status-value.kurang {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+.status-value.kurang .status-dot { background: #d97706; }
+
+.status-value.buruk {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.status-value.buruk .status-dot { background: #dc2626; }
+
+.growth-tab {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-500);
+  cursor: pointer;
+}
+
+.growth-tab.active {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(15, 36, 28, 0.07);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 20px;
+  border-left: 1px solid var(--border-strong);
+  display: grid;
+  gap: 20px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -25px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  border: 2px solid var(--surface);
+}
+
+.timeline-item.current .timeline-dot {
+  background: var(--accent);
+}
+
+.timeline-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.meals-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meal-card {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(244, 248, 245, 0.78);
+  font-size: 12.5px;
+  color: var(--ink-700);
+}
+
+.riwayat-empty-msg {
+  font-size: 13.5px;
+  color: var(--ink-500);
+  line-height: 1.6;
+}
+
+.nutrition-status-list.carousel-x {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  gap: 12px;
+}
+
+.nutrition-status-list.carousel-x::-webkit-scrollbar {
+  display: none;
+}
+
+.nutrition-status-item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(247, 250, 247, 0.86);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.nutrition-status-item .status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.nutrition-status-item .status-dot.green { background: #16a34a; }
+.nutrition-status-item .status-dot.yellow { background: #d97706; }
+.nutrition-status-item .status-dot.red { background: #dc2626; }
+.nutrition-status-item .status-dot.gray { background: #94a3b8; }
+
+.status-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.month-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.month-desc {
+  font-size: 12px;
+  color: var(--ink-500);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.status-badge.fulfilled { background: var(--accent-soft); color: var(--accent-hover); }
+.status-badge.partial { background: #fef3c7; color: #b45309; }
+.status-badge.unfulfilled { background: #fee2e2; color: #b91c1c; }
+.status-badge.belum { background: #f1f5f9; color: #475569; }
+
+.gizi-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.gizi-prev,
+.gizi-next {
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.gizi-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.gizi-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+}
+
+.gizi-dot.aktif {
+  width: 14px;
+  background: var(--accent);
+}
+
+.daily-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 #ffffff;
+  padding: 15px;
+}
+
+.daily-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.daily-date {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.daily-meals-info {
+  font-size: 11.5px;
+  color: var(--ink-500);
+}
+
+.btn-lengkap {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-700);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
+.meal-item {
+  padding: 4px 0;
+}
+
+.meal-type {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meal-food {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+@media print {
+  .nt-sidebar,
+  .nt-topbar,
+  .nt-mobile-dock,
+  .search-filter-bar,
+  .btn-print-riwayat,
+  .gizi-nav,
+  #btn-kembali-timeline {
+    display: none !important;
+  }
+  .nt-main,
+  .nt-workspace {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

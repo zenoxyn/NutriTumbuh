@@ -1,0 +1,255 @@
+/* Menu Recommendation Studio — Liquid Glass Tags, Autocomplete & Editorial Recipe Cards */
+
+.ingredient-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-700);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: border-color 160ms var(--nt-ease), background-color 160ms var(--nt-ease), color 160ms var(--nt-ease), transform 160ms var(--nt-ease);
+}
+
+.ingredient-tag:hover {
+  border-color: var(--border-strong);
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ingredient-tag.selected {
+  border-color: var(--accent);
+  background: rgba(11, 93, 67, 0.1);
+  color: var(--accent-hover);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 8px rgba(11, 93, 67, 0.12);
+}
+
+.ingredient-tag .check-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+.ingredient-suggest-box {
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 #ffffff, var(--shadow-md);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.ingredient-suggest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ingredient-suggest-item:last-child {
+  border-bottom: 0;
+}
+
+.ingredient-suggest-item:hover {
+  background: rgba(11, 93, 67, 0.06);
+}
+
+.ingredient-suggest-group {
+  font-size: 11.5px;
+  color: var(--ink-500);
+}
+
+/* Hide idle guide automatically when recommendations appear */
+.input-studio-grid:has(#recommendations-section[style*="block"]) .idle-guide {
+  display: none;
+}
+
+.menu-cards-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.recommendation-info-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.recommendation-focus-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-hover);
+  background: rgba(11, 93, 67, 0.09);
+  border: 1px solid rgba(11, 93, 67, 0.2);
+  border-radius: 12px;
+  padding: 11px 15px;
+}
+
+.recommendation-subtle-note {
+  font-size: 12.5px;
+  color: var(--ink-500);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 15px;
+}
+
+.demo-banner {
+  font-size: 12.5px;
+  color: #92400e;
+  background: rgba(255, 251, 235, 0.92);
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 11px 15px;
+}
+
+.menu-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 253, 250, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(15, 36, 28, 0.05);
+  border-radius: 18px;
+  padding: 20px 22px;
+  transition: border-color 180ms var(--nt-ease), box-shadow 180ms var(--nt-ease), transform 180ms var(--nt-ease);
+}
+
+.menu-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 #ffffff, var(--shadow-md);
+  transform: translateY(-1.5px);
+}
+
+.menu-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-500);
+}
+
+.menu-calories {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.menu-porsi-badge {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.menu-demo-badge {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.menu-mod-alert {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  font-size: 12.5px;
+  color: #92400e;
+}
+
+.meal-section {
+  margin-top: 10px;
+}
+
+.meal-name {
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.meal-meta-text {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-500);
+  line-height: 1.5;
+}
+
+.meal-allergen-text {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.meal-note-text {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--ink-700);
+}
+
+.btn-see-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 8px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 #ffffff;
+  transition: border-color 160ms var(--nt-ease), background-color 160ms var(--nt-ease), color 160ms var(--nt-ease);
+}
+
+.btn-see-more:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.menu-empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--ink-500);
+  font-size: 13.5px;
+}
+
+.menu-empty-image {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}

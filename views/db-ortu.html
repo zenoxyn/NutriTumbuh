@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Orang Tua - NutriTumbuh</title>
+  @vite(['resources/css/globals.css', 'resources/css/db-ortu.css'])
+</head>
+<body>
+  <div class="nt-shell">
+    <div class="nt-shell-backdrop"></div>
+
+    <aside class="nt-sidebar" aria-label="Navigasi Orang Tua">
+      <div class="nt-sidebar-brand">
+        <a href="/db-ortu" class="nt-brand-link">
+          <span class="nt-brand-mark">
+            <img src="/img/only-logo.png" alt="Logo NutriTumbuh">
+          </span>
+          <span class="nt-brand-text">NutriTumbuh</span>
+        </a>
+        <span class="nt-role-tag">Orang Tua</span>
+      </div>
+
+      <nav class="nt-sidebar-nav">
+        <div class="nt-nav-section">
+          <span class="nt-nav-label">Menu Utama</span>
+          <a href="/db-ortu" class="nt-nav-link active" data-page="dashboard">
+            <x-icon name="grid" />
+            <span>Dashboard</span>
+          </a>
+          <a href="/input-ortu" class="nt-nav-link">
+            <x-icon name="sparkle" />
+            <span>Rekomendasi Menu</span>
+          </a>
+          <a href="/history-ortu" class="nt-nav-link" data-page="history">
+            <x-icon name="history" />
+            <span>Riwayat &amp; Grafik</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nt-sidebar-footer">
+        <button type="button" class="nt-sidebar-logout" data-logout>
+          <x-icon name="logout" />
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="nt-main">
+      <header class="nt-topbar">
+        <div class="nt-topbar-left">
+          <button type="button" class="nt-menu-btn" data-shell-toggle aria-label="Buka menu navigasi">
+            <x-icon name="menu" />
+          </button>
+          <div class="nt-topbar-heading">
+            <span class="nt-topbar-title">Dashboard Pemantauan Anak</span>
+            <span class="nt-topbar-sub">Catat asupan harian dan pantau perkembangan antropometri</span>
+          </div>
+        </div>
+        <div class="nt-topbar-right">
+          <div class="profile-ortu profile-account">
+            <button type="button" class="avatar-initial avatar-sm profile-avatar-btn" id="avatar-ortu" data-profile-trigger aria-label="Buka informasi profil akun">?</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="nt-workspace dashboard-ortu-content">
+        <!-- PATIENT HEADER & INTEGRATED VITALS GLASS RIBBON -->
+        <section class="nt-glass-card overflow-hidden mb-6">
+          <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div class="space-y-1">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5D43]">Ringkasan Harian</p>
+              <h1 class="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#13201B]">Halo, <span id="greeting-parent">Bunda</span>!</h1>
+              <p class="text-sm text-[#5D6D66] max-w-xl">Catat makanan harian si kecil secara rutin untuk memantau pemenuhan AKG dan status pertumbuhan WHO.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-4 lg:pt-0 border-t lg:border-t-0 border-[#0F4834]/10">
+              <div class="avatar-initial avatar-md shrink-0" id="avatar-anak">?</div>
+              <div class="min-w-0 pr-2">
+                <h2 class="font-display text-base font-bold text-[#13201B] truncate" id="child-name">Memuat Data...</h2>
+                <p class="text-xs text-[#5D6D66] flex items-center gap-1.5 mt-0.5">
+                  <x-icon name="cake" />
+                  <span id="child-age">-</span>
+                </p>
+              </div>
+              <div class="status-badge-header nt-glass-subtle inline-flex items-center gap-2 rounded-[10px] px-3 py-1.5 text-xs font-semibold text-[#34443D]" id="status-badge-header">
+                <span class="status-dot w-2 h-2 rounded-[3px] bg-emerald-600 shrink-0"></span>
+                <span id="status-badge-text">Belum diukur</span>
+              </div>
+              <button type="button" class="nt-btn nt-btn--secondary nt-btn--sm" id="btn-kelola-alergi">
+                <x-icon name="sliders" /> Kelola Alergi
+              </button>
+            </div>
+          </div>
+
+          <!-- Unified Divided Vitals Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#0F4834]/10 border-t border-[#0F4834]/10 bg-[#F4F8F5]/70">
+            <div class="px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-medium text-[#5D6D66]">Tinggi Badan (TB)</p>
+                <p class="mt-1 font-mono text-2xl font-bold text-[#13201B] tracking-tight">
+                  <span id="tb-value">-</span> <span class="text-xs font-sans font-semibold text-[#5D6D66]">cm</span>
+                </p>
+              </div>
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-white/80 text-[#0B5D43] shadow-[inset_0_1px_0_#ffffff]"><x-icon name="ruler" /></span>
+            </div>
+
+            <div class="px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-medium text-[#5D6D66]">Berat Badan (BB)</p>
+                <p class="mt-1 font-mono text-2xl font-bold text-[#13201B] tracking-tight">
+                  <span id="bb-value">-</span> <span class="text-xs font-sans font-semibold text-[#5D6D66]">kg</span>
+                </p>
+              </div>
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-white/80 text-[#0B5D43] shadow-[inset_0_1px_0_#ffffff]"><x-icon name="scale" /></span>
+            </div>
+
+            <div class="px-5 py-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-medium text-[#5D6D66]">Pembaruan Antropometri</p>
+                <p class="mt-0.5 text-xs text-[#34443D]">Evaluasi berkala kurva WHO</p>
+              </div>
+              <button type="button" class="nt-btn nt-btn--primary nt-btn--sm shrink-0" id="btn-catat-ukur">
+                <x-icon name="plus" /> Catat Ukur
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <p class="ukur-ortu-hasil nt-alert nt-alert--info mb-5" id="ukur-ortu-hasil" style="display: none;"></p>
+
+        <!-- ASYMMETRIC WORKSPACE: COMPOSER + GUIDANCE RAIL -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left 8 Cols: Daily Nutrition Composer -->
+          <div class="xl:col-span-8">
+            <section class="nt-glass-card p-5 sm:p-6" aria-label="Catat Nutrisi Harian">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[#0F4834]/10">
+                <div>
+                  <h2 class="font-display text-lg font-bold text-[#13201B]">Catat Asupan Harian</h2>
+                  <p class="text-xs text-[#5D6D66] mt-0.5">Evaluasi pemenuhan AKG harian untuk <span id="child-name-inline" class="font-semibold text-[#34443D]">Si Kecil</span>.</p>
+                </div>
+
+                <!-- Liquid Glass Segmented Switcher -->
+                <div class="nutrition-tabs inline-flex rounded-xl bg-[#E8EFEA]/85 p-1 border border-[#0F4834]/10" role="tablist">
+                  <button type="button" class="tab-btn active" data-tab="tab-resep" role="tab" aria-selected="true">
+                    <x-icon name="book" />
+                    <span>Input dari Resep</span>
+                  </button>
+                  <button type="button" class="tab-btn" data-tab="tab-manual" role="tab" aria-selected="false">
+                    <x-icon name="edit" />
+                    <span>Input Bahan Manual</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-5">
+                <!-- TAB 1: INPUT RESEP -->
+                <div id="tab-resep" class="tab-content active space-y-4">
+                  <div>
+                    <label for="resep-select" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#5D6D66] mb-1.5">Pilih Resep Makanan</label>
+                    <select id="resep-select" class="resep-dropdown nt-select">
+                      <option value="">-- Memuat daftar resep... --</option>
+                    </select>
+                  </div>
+
+                  <div id="resep-bahan-container" style="display: none;" class="space-y-3 pt-2">
+                    <div class="nt-glass-subtle flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3">
+                      <label for="resep-porsi" class="text-sm font-semibold text-[#13201B]">Porsi yang dimakan</label>
+                      <div class="flex items-center gap-2">
+                        <input type="number" id="resep-porsi" value="1" min="0.1" step="0.1" class="input-porsi-resep nt-input w-20 px-2.5 py-1.5 text-center font-mono text-sm font-semibold">
+                        <span class="text-xs font-semibold text-[#5D6D66]">porsi</span>
+                      </div>
+                    </div>
+                    <p class="text-xs font-medium text-[#5D6D66]">Centang bahan yang benar-benar dikonsumsi anak:</p>
+                    <div class="bahan-resep-list grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="bahan-resep-list"></div>
+                  </div>
+                </div>
+
+                <!-- TAB 2: INPUT MANUAL -->
+                <div id="tab-manual" class="tab-content space-y-3">
+                  <div class="relative">
+                    <div class="search-nutrition flex items-center rounded-xl border border-[#0F4834]/20 bg-white/92 shadow-[inset_0_1px_0_#ffffff] focus-within:border-[#0B5D43] focus-within:ring-2 focus-within:ring-[#0B5D43]/15">
+                      <span class="pl-3.5 text-[#5D6D66] flex items-center"><x-icon name="search" /></span>
+                      <input type="text" id="food-input" placeholder="Ketik nama bahan makanan TKPI (cth: nasi, telur, bayam)" inputmode="search" enterkeyhint="done" autocomplete="off" class="flex-1 min-w-0 border-0 bg-transparent px-3 py-2.5 text-sm text-[#13201B] placeholder:text-[#5D6D66]/65 outline-none">
+                      <div class="flex items-center border-l border-[#0F4834]/12 px-3 py-1.5 bg-[#F4F8F5]/80 rounded-r-xl">
+                        <input type="number" id="food-porsi" value="100" min="1" max="2000" title="Porsi (gram)" aria-label="Porsi dalam gram" class="w-14 bg-transparent text-right font-mono text-sm font-semibold text-[#13201B] outline-none">
+                        <span class="ml-1 text-xs font-semibold text-[#5D6D66]">g</span>
+                      </div>
+                    </div>
+                    <div id="food-suggest" class="food-suggest-box"></div>
+                  </div>
+                  <div class="food-tags flex flex-wrap gap-2" id="food-tags"></div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-[#0F4834]/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <p class="text-xs text-[#5D6D66]">Saat menyimpan, sistem akan menanyakan kondisi kesehatan anak hari ini.</p>
+                  <button type="button" class="btn-calculate nt-btn nt-btn--primary shrink-0" id="btn-calculate">
+                    <x-icon name="plus" />
+                    <span>Hitung &amp; Simpan Asupan</span>
+                  </button>
+                </div>
+
+                <p id="catat-error" class="nt-alert nt-alert--danger mt-4" style="display:none;" role="alert"></p>
+                <div id="catat-hasil" style="display:none;" class="hasil-gizi mt-5"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4 Cols: Clinical Summary & Guidance Glass Rail -->
+          <aside class="xl:col-span-4 space-y-5">
+            <section class="nt-glass-card overflow-hidden">
+              <div class="border-t-2 border-t-[#0B5D43] p-5 sm:p-6">
+                <div class="flex items-center gap-2.5 mb-3">
+                  <span class="grid h-8 w-8 place-items-center rounded-xl bg-[#0B5D43]/10 text-[#0B5D43]"><x-icon name="sparkles" /></span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-[#13201B]">Analisis &amp; Panduan Gizi</h3>
+                    <p class="text-xs text-[#5D6D66]">Ringkasan status &amp; fokus nutrisi</p>
+                  </div>
+                </div>
+
+                <p class="analysis-text text-sm leading-relaxed text-[#34443D] rounded-xl bg-[#0B5D43]/8 border border-[#0B5D43]/15 p-3.5" id="analysis-text">
+                  Berdasarkan data awal, pertumbuhan <span id="child-name-analysis">Si Kecil</span> terlihat baik. Pertahankan asupan gizi seimbang.
+                </p>
+
+                <div class="mt-4 divide-y divide-[#0F4834]/10">
+                  <div class="py-3 flex items-start gap-3">
+                    <span class="mt-0.5 text-[#0B5D43] shrink-0"><x-icon name="meat" /></span>
+                    <div>
+                      <p class="text-xs font-semibold text-[#13201B]">Protein Hewani Harian</p>
+                      <p class="text-xs text-[#5D6D66] mt-0.5">Sertakan telur, ikan, daging, atau susu di setiap jadwal makan utama.</p>
+                    </div>
+                  </div>
+                  <div class="py-3 flex items-start gap-3">
+                    <span class="mt-0.5 text-amber-700 shrink-0"><x-icon name="leafy" /></span>
+                    <div>
+                      <p class="text-xs font-semibold text-[#13201B]">Zat Besi &amp; Zinc</p>
+                      <p class="text-xs text-[#5D6D66] mt-0.5">Padukan lauk hewani dengan sayuran hijau untuk optimalkan penyerapan.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-[#0F4834]/10 grid grid-cols-1 gap-2">
+                  <a href="/input-ortu" class="nt-btn nt-btn--secondary w-full">
+                    <x-icon name="sparkle" /> Cari Rekomendasi Menu
+                  </a>
+                  <a href="/history-ortu" class="nt-btn nt-btn--ghost w-full">
+                    <x-icon name="history" /> Lihat Kurva &amp; Riwayat
+                  </a>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Glass Mobile Dock -->
+    <nav class="nt-mobile-dock" aria-label="Navigasi cepat mobile">
+      <a href="/db-ortu" class="nt-dock-item active">
+        <x-icon name="grid" />
+        <span>Dashboard</span>
+      </a>
+      <a href="/input-ortu" class="nt-dock-item">
+        <x-icon name="sparkle" />
+        <span>Menu</span>
+      </a>
+      <a href="/history-ortu" class="nt-dock-item">
+        <x-icon name="history" />
+        <span>Riwayat</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- MODAL KELOLA ALERGI / PANTANGAN -->
+  <div id="modal-alergi-anak" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Alergi &amp; Pantangan Anak</h3>
+      </div>
+      <div class="modal-body">
+        <p class="modal-question">Pilih bahan atau kelompok makanan yang harus dihindari saat menyusun rekomendasi menu.</p>
+        <div id="alergi-modal-options" class="alergi-grid">
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="telur"><span>Telur</span></label>
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="ikan"><span>Ikan</span></label>
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="udang/ebi"><span>Udang / Ebi</span></label>
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="susu sapi/olahannya"><span>Susu Sapi</span></label>
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="kedelai"><span>Kedelai</span></label>
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="gluten"><span>Gluten</span></label>
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="wijen"><span>Wijen</span></label>
+          <label class="alergi-option"><input type="checkbox" name="alergi-modal" value="kacang-kacangan"><span>Kacang-kacangan</span></label>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer-split">
+        <button type="button" class="nt-btn nt-btn--secondary" id="btn-alergi-batal">Batal</button>
+        <button type="button" class="nt-btn nt-btn--primary" id="btn-alergi-simpan">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CATAT PENGUKURAN ANAK -->
+  <div id="modal-ukur-ortu" class="modal-overlay" style="display: none;">
+    <div class="modal-card ukur-ortu-card">
+      <div class="modal-header">
+        <h3>Catat Pengukuran Anak</h3>
+      </div>
+      <form id="form-ukur-ortu">
+        <div class="modal-body space-y-4">
+          <p class="modal-question">Masukkan hasil pengukuran tinggi dan berat badan anak terkini.</p>
+
+          <div class="grid grid-cols-2 gap-3.5">
+            <div>
+              <label for="ukur-ortu-tinggi" class="block text-xs font-semibold text-[#34443D] mb-1">Tinggi Badan (cm)</label>
+              <input type="number" id="ukur-ortu-tinggi" step="0.1" min="30" max="150" placeholder="0.0" required class="nt-input font-mono">
+            </div>
+            <div>
+              <label for="ukur-ortu-berat" class="block text-xs font-semibold text-[#34443D] mb-1">Berat Badan (kg)</label>
+              <input type="number" id="ukur-ortu-berat" step="0.1" min="0.5" max="40" placeholder="0.0" required class="nt-input font-mono">
+            </div>
+          </div>
+
+          <div>
+            <label for="ukur-ortu-posisi" class="block text-xs font-semibold text-[#34443D] mb-1">Posisi Ukur</label>
+            <select id="ukur-ortu-posisi" required class="nt-select">
+              <option value="">Pilih posisi ukur...</option>
+              <option value="terlentang">Terlentang (tidur)</option>
+              <option value="berdiri">Berdiri</option>
+            </select>
+            <span class="block mt-1 text-xs text-[#5D6D66]">Posisi ukur membantu koreksi standar tinggi badan WHO.</span>
+          </div>
+
+          <div>
+            <label for="ukur-ortu-tanggal" class="block text-xs font-semibold text-[#34443D] mb-1">Tanggal Ukur</label>
+            <input type="date" id="ukur-ortu-tanggal" required class="nt-input">
+          </div>
+
+          <p class="ukur-ortu-error nt-alert nt-alert--danger" id="ukur-ortu-error" style="display: none;" role="alert"></p>
+        </div>
+        <div class="modal-footer modal-footer-split">
+          <button type="button" class="nt-btn nt-btn--secondary" id="btn-ukur-ortu-batal">Batal</button>
+          <button type="submit" class="nt-btn nt-btn--primary" id="btn-ukur-ortu-simpan">Simpan Pengukuran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONDISI ANAK -->
+  <div id="modal-kondisi-anak" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Pemeriksaan Kondisi Anak</h3>
+      </div>
+      <div class="modal-body">
+        <p class="modal-question">Bagaimana kondisi <strong id="modal-child-name">Si Kecil</strong> hari ini?</p>
+        <div class="kondisi-options">
+          <button type="button" class="btn-kondisi btn-sehat" id="btn-kondisi-sehat">
+            <span class="kondisi-icon kondisi-icon--ok"><x-icon name="smile" /></span>
+            <div>
+              <span class="kondisi-title">Anak Tidak Sedang Sakit</span>
+              <span class="kondisi-desc">Asupan gizi dicatat dan dianalisis secara normal terhadap AKG.</span>
+            </div>
+          </button>
+          <button type="button" class="btn-kondisi btn-sakit" id="btn-kondisi-sakit">
+            <span class="kondisi-icon kondisi-icon--warn"><x-icon name="activity" /></span>
+            <div>
+              <span class="kondisi-title">Anak Sedang Sakit</span>
+              <span class="kondisi-desc">Data konsumsi tersimpan namun dikecualikan dari analisis AKG.</span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="nt-btn nt-btn--ghost w-full" id="btn-kondisi-batal">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  @vite(['resources/js/api.js'])
+  @vite(['resources/js/profile-menu.js'])
+  @vite(['resources/js/db-ortu.js'])
+</body>
+</html>

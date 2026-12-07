@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NutriTumbuh — Platform pemantauan tumbuh kembang, evaluasi Z-Score WHO Permenkes 2/2020, analisis gizi harian AKG, dan rekomendasi menu balita." />
+    <title>NutriTumbuh — Sistem Pemantauan Gizi &amp; Tumbuh Kembang Balita</title>
+    @vite(['resources/css/globals.css', 'resources/css/styleguide.css'])
+  </head>
+  <body class="nt-atmosphere text-[#13201B] antialiased">
+    <!-- Floating Liquid Glass Header -->
+    <div class="sticky top-3 z-50 px-4 sm:px-6 pt-3">
+      <header class="nt-glass mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 sm:gap-6 rounded-2xl px-4 sm:px-6">
+        <a href="/" class="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-lg font-bold tracking-tight text-[#13201B]">
+          <span class="nt-brand-mark">
+            <x-icon name="sprout" />
+          </span>
+          <span>NutriTumbuh</span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[#34443D] md:flex" aria-label="Navigasi utama">
+          <a href="#standar" class="shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#0B5D43]">Standar Gizi</a>
+          <a href="#kapabilitas" class="shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#0B5D43]">Kapabilitas</a>
+          <a href="#peran" class="shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#0B5D43]">Ruang Kerja</a>
+          <a href="/kebijakan" class="shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#0B5D43]">Kebijakan Privasi</a>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-2.5">
+          <a href="/daftar" class="nt-btn nt-btn--ghost nt-btn--sm hidden sm:inline-flex">Daftar</a>
+          <a href="/login" class="nt-btn nt-btn--primary nt-btn--sm">
+            <span>Masuk Aplikasi</span>
+            <x-icon name="arrow-right" />
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <!-- Hero Split Composition -->
+      <section class="mx-auto max-w-7xl px-6 pb-14 pt-10 lg:pt-14">
+        <div class="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          <div class="flex flex-col justify-center gap-6 lg:col-span-6">
+            <p class="text-xs font-semibold tracking-wide text-[#0B5D43]">
+              Permenkes No. 2/2020 <span class="mx-1.5 text-[#5D6D66]/45" aria-hidden="true">/</span> AKG 2019 <span class="mx-1.5 text-[#5D6D66]/45" aria-hidden="true">/</span> TKPI 2020
+            </p>
+            <h1 class="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#13201B] text-balance sm:text-5xl">
+              Pemantauan Gizi &amp; Tumbuh Kembang Balita Berbasis Bukti Klinis
+            </h1>
+            <p class="max-w-xl text-base leading-relaxed text-[#34443D]">
+              Satukan catatan makan keluarga dengan pengawasan Kader Posyandu. Evaluasi Z-Score BB/U, TB/U, dan BB/TB secara presisi serta susun menu MPASI yang aman dari alergen anak.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="/login" class="nt-btn nt-btn--primary min-h-[46px] px-6">
+                <span>Masuk &amp; Coba Demo</span>
+                <x-icon name="arrow-right" />
+              </a>
+              <a href="/daftar" class="nt-btn nt-btn--secondary min-h-[46px] px-5">
+                Daftar Akun Baru
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="nt-glass-card relative h-full min-h-[360px] overflow-hidden p-2">
+              <div class="relative h-full min-h-[344px] overflow-hidden rounded-[15px] bg-[#E6EFE9]">
+                <img
+                  src="/src/assets/images/nutritumbuh_hero_1796606588448.jpg"
+                  alt="Sajian makanan bergizi seimbang untuk balita berisi nasi, ikan suwir, bayam, dan wortel"
+                  class="h-full w-full object-cover"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="pointer-events-none absolute inset-x-3 bottom-3 rounded-2xl border border-white/65 bg-white/80 p-4 backdrop-blur-xl shadow-[0_10px_30px_rgba(11,29,22,0.14)]">
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0B5D43]">Evaluasi Terintegrasi</p>
+                      <p class="mt-0.5 font-display text-sm font-bold text-[#13201B]">Kurva Antropometri WHO · AKG Harian</p>
+                    </div>
+                    <span class="font-mono text-xs font-semibold text-[#0B5D43] tabular-nums">0–60 Bln</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-width 4-Column Quantitative Proof Glass Bar -->
+      <section class="mx-auto max-w-7xl px-6 pb-16" id="standar" aria-label="Basis data rujukan resmi">
+        <div class="nt-glass-card grid grid-cols-1 divide-y divide-[#0F4834]/10 overflow-hidden sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+          <div class="flex flex-col gap-1.5 p-6">
+            <span class="font-mono text-2xl font-bold tracking-tight text-[#13201B] tabular-nums">729</span>
+            <span class="text-sm font-semibold text-[#13201B]">Kurva Antropometri WHO</span>
+            <span class="text-xs leading-relaxed text-[#5D6D66]">Standar BB/U, TB/U, dan BB/TB usia 0–60 bulan</span>
+          </div>
+          <div class="flex flex-col gap-1.5 p-6">
+            <span class="font-mono text-2xl font-bold tracking-tight text-[#13201B] tabular-nums">1.146+</span>
+            <span class="text-sm font-semibold text-[#13201B]">Bahan Pangan TKPI 2020</span>
+            <span class="text-xs leading-relaxed text-[#5D6D66]">Energi, makronutrien, zat besi, dan zinc</span>
+          </div>
+          <div class="flex flex-col gap-1.5 p-6">
+            <span class="font-mono text-2xl font-bold tracking-tight text-[#13201B] tabular-nums">93</span>
+            <span class="text-sm font-semibold text-[#13201B]">Resep Balita Terstandar</span>
+            <span class="text-xs leading-relaxed text-[#5D6D66]">Dilengkapi takaran gram, tekstur, dan daftar alergen</span>
+          </div>
+          <div class="flex flex-col gap-1.5 p-6">
+            <span class="font-mono text-2xl font-bold tracking-tight text-[#13201B] tabular-nums">3 Peran</span>
+            <span class="text-sm font-semibold text-[#13201B]">Alur Kerja Terhubung</span>
+            <span class="text-xs leading-relaxed text-[#5D6D66]">Orang Tua, Kader Posyandu, dan Admin Referensi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities Editorial Split -->
+      <section class="py-14 lg:py-20" id="kapabilitas">
+        <div class="mx-auto max-w-7xl px-6">
+          <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h2 class="max-w-xl font-display text-3xl font-bold tracking-tight text-[#13201B] text-balance">
+              Alur Pemantauan dari Meja Makan Rumah hingga Posyandu
+            </h2>
+            <p class="max-w-md text-sm leading-relaxed text-[#34443D]">
+              Setiap pengukuran antropometri dan catatan asupan langsung dihitung secara transparan terhadap standar Kementerian Kesehatan.
+            </p>
+          </div>
+
+          <div class="grid items-stretch gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <div class="nt-glass-card h-full min-h-[340px] overflow-hidden p-2">
+                <img
+                  src="/src/assets/images/nutritumbuh_growth_care_1796606589494.jpg"
+                  alt="Meja konsultasi gizi anak dengan papan ukur tinggi badan, timbangan, dan grafik pertumbuhan"
+                  class="h-full w-full rounded-[15px] object-cover"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              <article class="nt-glass-card flex flex-col justify-between gap-4 p-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <div class="flex items-center justify-between text-[#0B5D43]">
+                  <span class="font-mono text-xs font-bold">01</span>
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#0B5D43]/10"><x-icon name="ruler" /></span>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-[#13201B]">Evaluasi Z-Score Otomatis</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#34443D]">Klasifikasi status gizi BB/U, TB/U, dan BB/TB lengkap dengan koreksi posisi ukur terlentang atau berdiri.</p>
+                </div>
+              </article>
+
+              <article class="nt-glass-card flex flex-col justify-between gap-4 p-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <div class="flex items-center justify-between text-[#0B5D43]">
+                  <span class="font-mono text-xs font-bold">02</span>
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#0B5D43]/10"><x-icon name="activity" /></span>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-[#13201B]">Analisis Kecukupan AKG</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#34443D]">Hitung energi, protein, lemak, karbohidrat, zat besi, dan zinc harian serta tandai saat anak sedang sakit.</p>
+                </div>
+              </article>
+
+              <article class="nt-glass-card flex flex-col justify-between gap-4 p-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <div class="flex items-center justify-between text-[#0B5D43]">
+                  <span class="font-mono text-xs font-bold">03</span>
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#0B5D43]/10"><x-icon name="sparkles" /></span>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-[#13201B]">Rekomendasi Menu Cerdas</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#34443D]">Menyaring resep sesuai usia, bahan di rumah, dan pantangan alergi, lalu memprioritaskan zat gizi yang kurang.</p>
+                </div>
+              </article>
+
+              <article class="nt-glass-card flex flex-col justify-between gap-4 p-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <div class="flex items-center justify-between text-[#0B5D43]">
+                  <span class="font-mono text-xs font-bold">04</span>
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#0B5D43]/10"><x-icon name="stethoscope" /></span>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-[#13201B]">Prioritas Tindak Lanjut Kader</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#34443D]">Kader posyandu segera melihat balita kategori perlu pemantauan atau rujukan beserta logbook kurvanya.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Role Workspaces -->
+      <section class="py-14 lg:py-20" id="peran">
+        <div class="mx-auto max-w-7xl px-6">
+          <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h2 class="font-display text-3xl font-bold tracking-tight text-[#13201B]">Tiga Ruang Kerja Terintegrasi</h2>
+            <p class="max-w-md text-sm text-[#34443D]">Gunakan akun demo pada halaman masuk untuk mencoba masing-masing peran secara langsung.</p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-3">
+            <article class="nt-glass-card flex flex-col justify-between gap-6 p-7 transition-transform duration-200 hover:-translate-y-0.5">
+              <div>
+                <div class="mb-4 flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[#5D6D66]">Orang Tua / Wali</span>
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#0B5D43]/10 text-[#0B5D43]"><x-icon name="baby" /></span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-[#13201B]">Pantau Asupan &amp; Kurva Anak</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#34443D]">Catat konsumsi harian dari resep atau bahan TKPI, kelola pantangan alergi, input pengukuran, dan temukan menu MPASI.</p>
+              </div>
+              <a href="/login" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5D43] hover:underline">
+                <span>Masuk sebagai Orang Tua</span>
+                <x-icon name="arrow-right" />
+              </a>
+            </article>
+
+            <article class="nt-glass-card flex flex-col justify-between gap-6 p-7 transition-transform duration-200 hover:-translate-y-0.5">
+              <div>
+                <div class="mb-4 flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[#5D6D66]">Kader Posyandu</span>
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#0B5D43]/10 text-[#0B5D43]"><x-icon name="stethoscope" /></span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-[#13201B]">Monitoring &amp; Logbook Wilayah</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#34443D]">Analisis tren prevalensi risiko gizi wilayah binaan, catat penimbangan posyandu, dan buka riwayat detail setiap balita.</p>
+              </div>
+              <a href="/login" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5D43] hover:underline">
+                <span>Masuk sebagai Kader</span>
+                <x-icon name="arrow-right" />
+              </a>
+            </article>
+
+            <article class="nt-glass-card flex flex-col justify-between gap-6 p-7 transition-transform duration-200 hover:-translate-y-0.5">
+              <div>
+                <div class="mb-4 flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[#5D6D66]">Admin Referensi</span>
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#0B5D43]/10 text-[#0B5D43]"><x-icon name="sliders" /></span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-[#13201B]">Kurasi Pangan &amp; Resep</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#34443D]">Perbarui komposisi gizi bahan makanan TKPI serta verifikasi kelengkapan resep sebelum masuk ke sistem rekomendasi.</p>
+              </div>
+              <a href="/login" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5D43] hover:underline">
+                <span>Masuk sebagai Admin</span>
+                <x-icon name="arrow-right" />
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto max-w-7xl px-6 pb-10 pt-2">
+      <div class="nt-glass flex flex-wrap items-center justify-between gap-4 rounded-2xl px-6 py-5 text-xs text-[#5D6D66]">
+        <span>NutriTumbuh · Sistem Pemantauan Gizi &amp; Tumbuh Kembang Anak</span>
+        <div class="flex items-center gap-6">
+          <a href="/login" class="hover:text-[#0B5D43]">Masuk</a>
+          <a href="/daftar" class="hover:text-[#0B5D43]">Daftar</a>
+          <a href="/kebijakan" class="hover:text-[#0B5D43]">Kebijakan Privasi</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
