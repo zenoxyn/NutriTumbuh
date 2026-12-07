@@ -165,7 +165,7 @@ Repo ini sudah punya konfigurasi Vercel (`vercel.json`):
 {
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "functions": { "api/index.ts": { "includeFiles": "{views/**,src/data/**,src/assets/**,public/build/manifest.json}" } },
+  "functions": { "api/index.ts": { "includeFiles": "{src/**,views/**,public/build/manifest.json}" } },
   "rewrites": [ { "source": "/(.*)", "destination": "/api/index" } ]
 }
 ```
