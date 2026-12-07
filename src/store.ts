@@ -202,6 +202,7 @@ export const CATATAN_DATASET_TKPI =
 export const store = {
   users: [] as UserRecord[],
   tokens: new Map<string, TokenRecord>(),
+  revokedTokens: new Set<string>(),
   wilayahs: [...WILAYAH_CONFIG.daftar] as string[],
   whoStandards: [] as WhoStandardRecord[],
   bahans: [] as BahanMakananRecord[],
@@ -213,6 +214,45 @@ export const store = {
   konsumsis: [] as KonsumsiRecord[],
   auditLogs: [] as Array<{ id: string; user_id: string | null; action: string; meta: unknown; created_at: string }>,
 };
+
+/** Secret HMAC untuk token stateless (tidak perlu dikirim server). */
+const JWT_SECRET = process.env.JWT_SECRET || 'nutritumbuh-dev-secret-change-me';
+
+export interface TokenPayload {
+  user_id: string;
+  exp: number;
+}
+
+/** Buat token stateless: "<base64url(payload)>.<base64url(hmacSha256(payload, secret)>" */
+export function signToken(userId: string, expiresAt: number): string {
+  const payload: TokenPayload = { user_id: userId, exp: Math.floor(expiresAt / 1000) };
+  const payloadStr = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sig = crypto.createHmac('sha256', JWT_SECRET).update(payloadStr).digest('hex');
+  return `${payloadStr}.${sig}`;
+}
+
+/**
+ * Verifikasi token stateless. Mengembalikan null bila signature tidak cocok,
+ * payload tidak valid, atau token sudah di-revoke (logout).
+ */
+export function verifyToken(tokenStr: string): { payload: TokenPayload; expired: boolean } | null {
+  if (store.revokedTokens.has(tokenStr)) return null;
+  const parts = tokenStr.split('.');
+  if (parts.length !== 2) return null;
+  const [payloadStr, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', JWT_SECRET).update(payloadStr).digest('hex');
+  if (sig !== expectedSig) return null;
+  let payload: TokenPayload;
+  try {
+    payload = JSON.parse(Buffer.from(payloadStr, 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+  if (!payload || typeof payload.user_id !== 'string' || typeof payload.exp !== 'number') {
+    return null;
+  }
+  return { payload, expired: Date.now() > payload.exp * 1000 };
+}
 
 export function giziPerPorsi(r: ResepRecord) {
   return {

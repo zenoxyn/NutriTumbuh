@@ -195,6 +195,7 @@ Environment variables di dashboard Vercel (Settings → Environment Variables):
 | `NUTRITION_DEMO_ALLOW_DATA_LENGKAP` | `true` (demo) / `false` (production) | |
 | `DISABLE_DEMO_ACCOUNTS` | `true` | Matikan akun kader/ortu demo |
 | `ML_ENABLED` | `false` | Default |
+| `JWT_SECRET` | *fallback lokal* | Secret HMAC untuk tanda tangan token login stateless |
 
 ### Catatan penting soal serverless (cold start / data hilang)
 

@@ -8,8 +8,10 @@ import {
   hashPassword,
   logAudit,
   makroLengkap,
+  signToken,
   store,
   tambahCatatanMakro,
+  verifyToken,
   verifyPassword,
   type AnakRecord,
   type BahanMakananRecord,
@@ -69,15 +71,14 @@ function requireAuth(req: AuthedRequest, res: Response, next: NextFunction) {
     return fail(res, 'UNAUTHENTICATED', 'Autentikasi diperlukan.', 401);
   }
   const tokenStr = m[1].trim();
-  const tokenRec = store.tokens.get(tokenStr);
-  if (!tokenRec) {
+  const verified = verifyToken(tokenStr);
+  if (!verified) {
     return fail(res, 'UNAUTHENTICATED', 'Token tidak valid.', 401);
   }
-  if (Date.now() > tokenRec.expires_at) {
-    store.tokens.delete(tokenStr);
+  if (verified.expired) {
     return fail(res, 'TOKEN_EXPIRED', 'Sesi telah kedaluwarsa.', 401);
   }
-  const user = store.users.find((u) => u.id === tokenRec.user_id);
+  const user = store.users.find((u) => u.id === verified.payload.user_id);
   if (!user) {
     return fail(res, 'UNAUTHENTICATED', 'Pengguna tidak ditemukan.', 401);
   }
@@ -359,7 +360,8 @@ export function createApiRouter() {
       return fail(res, 'INVALID_CREDENTIALS', 'Email atau password salah', 401);
     }
 
-    const token = crypto.randomBytes(32).toString('hex');
+    const token = signToken(user.id, Date.now() + 24 * 60 * 60 * 1000);
+    // Untuk logout revoke (opsional): simpan juga di in-memory.
     store.tokens.set(token, {
       token,
       user_id: user.id,
@@ -371,7 +373,10 @@ export function createApiRouter() {
   });
 
   router.post('/auth/logout', requireAuth, (req: AuthedRequest, res) => {
-    if (req.tokenString) store.tokens.delete(req.tokenString);
+    if (req.tokenString) {
+      store.tokens.delete(req.tokenString);
+      store.revokedTokens.add(req.tokenString);
+    }
     logAudit(req.user!.id, 'logout');
     return ok(res, [], 'Logout berhasil');
   });
