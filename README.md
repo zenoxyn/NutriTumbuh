@@ -209,6 +209,41 @@ Environment variables di dashboard Vercel (Settings → Environment Variables):
   (mis. `pg` / Vercel Postgres) atau Vercel KV/Upstash. Tidak ada perubahan
   di layer HTTP/API — hanya lapisan storage.
 
+### Troubleshooting: `500 FUNCTION INVOCATION FAILED`
+
+Gejala: halaman menampilkan *"This page is unavailable / A function needed by
+this page temporarily failed / 500 FUNCTION INVOCATION FAILED"*.
+
+**Penyebab (sudah diperbaiki di commit `3d7a27c`):** path file runtime
+dihitung dengan `process.cwd()`. Di Vercel, `process.cwd()` = `/var/task`,
+sedangkan `views/`, `src/data/`, dan `public/build/manifest.json` ikut
+ter-bundle dengan struktur berbeda → `fs.readFileSync()` tidak menemukan file
+→ function crash → 500.
+
+**Fix yang sudah diterapkan:**
+
+| File | Sebelum | Sesudah |
+|---|---|---|
+| `src/store.ts` | `path.join(process.cwd(), 'src', 'data', ...)` | `path.join(MODULE_DIR, 'data', ...)` |
+| `src/views.ts` | `path.join(process.cwd(), 'views', ...)` | `path.join(MODULE_DIR, '..', 'views', ...)` |
+| `src/app.ts` | `path.join(process.cwd(), 'public')` | `path.join(MODULE_DIR, '..', 'public')` |
+
+`MODULE_DIR = path.dirname(fileURLToPath(import.meta.url))` → path relatif
+terhadap lokasi file modul, valid baik di lokal maupun di `/var/task`.
+`src/views.ts` juga kini memberi pesan error jelas bila view tidak ditemukan
+(bukan 500 generik).
+
+**Kalau masih 500 setelah redeploy:**
+
+1. Buka **Vercel Dashboard → Project → Logs** (atau `vercel logs <url>`),
+   cari stack trace error-nya.
+2. Pastikan `vercel.json` `functions.api/index.ts.includeFiles` masih berisi
+   `{src/**,views/**,public/build/manifest.json}`.
+3. Redeploy tanpa cache build: `vercel --prod --force`, atau
+   Settings → Deployments → ⋯ → Redeploy.
+4. Pastikan tidak ada env yang mengarahkan Vite dev server —
+   di Vercel `NODE_ENV` harus `production`.
+
 ---
 
 ## 6. Layanan ML (opsional, nonaktif default)
@@ -239,12 +274,13 @@ Test yang ada:
 ## 8. Deploy Vercel — checklist cepat
 
 1. ✅ `package.json` → `typescript: "5.9.3"` (WAJIB — TS 7 crash di `@vercel/node`)
-2. ✅ `vercel.json` → `includeFiles` & `rewrites` sudah sesuai
+2. ✅ `vercel.json` → `includeFiles: {src/**,views/**,public/build/manifest.json}` & `rewrites`
 3. ✅ `npm run build` sukses → `public/build/assets/*` + `public/build/manifest.json`
-4. ✅ `npm install` + `npm start` untuk cek lokal sebelum deploy
-5. ⬜ `vercel login` → `vercel --prod`
-6. ⬜ Set env di dashboard Vercel (lihat §5)
-7. ⬜ Smoke test: buka `/`, login `admin@gizi.local`, cek `/api/v1/ping`
+4. ✅ Path runtime modul-relatif (`MODULE_DIR`) — sudah tidak pakai `process.cwd()` (lihat §5)
+5. ✅ `npm install` + `npm start` untuk cek lokal sebelum deploy
+6. ⬜ `vercel login` → `vercel --prod`
+7. ⬜ Set env di dashboard Vercel (lihat §5)
+8. ⬜ Smoke test: buka `/`, login `admin@gizi.local`, cek `/api/v1/ping`
 
 ---
 
