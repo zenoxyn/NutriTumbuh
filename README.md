@@ -5,358 +5,255 @@ mencatat konsumsi harian, menganalisis kecukupan gizi (AKG), memberi
 rekomendasi menu, dan menyajikan dashboard agregat kader — dengan kalkulasi
 Z-score antropometri mengacu standar WHO/Kemenkes (Permenkes No. 2/2020).
 
-Acuan kontrak: SKPL v2.0. Detail kontrak API: [`docs/kontrak-api.md`](docs/kontrak-api.md).
-Panduan deploy & operasional server: [`docs/panduan-operasional.md`](docs/panduan-operasional.md).
+> **Ringkasan:** versi ini adalah aplikasi **TypeScript + Express + Vite** dengan
+> **in-memory store** (tanpa database eksternal). Data di-seed otomatis dari
+> file CSV/MD di dalam repo. Cocok untuk demo, presentasi, dan evaluasi fitur.
 
-**Status:** backend + frontend terintegrasi penuh, **166 test PHP hijau**
-(1.235 assertions, `composer test`) + **14 test JS** (`npm run test:js`),
-build frontend sukses (`npm run build`). Layanan ML sudah terverifikasi lokal
-(ML1 & ML2 `ready` di port 8001), tetapi **nonaktif secara default**
-(`ML_ENABLED=false`) sampai integrasi disetujui.
+Acuan kontrak: SKPL v2.0 (`SKPL_Sistem_Monitoring_Gizi_Anak_Stunting_v2.0_revisi.md`).
+Detail kontrak API: [`docs/kontrak-api.md`](docs/kontrak-api.md).
+Catatan deviasi: [`docs/deviasi-skpl.md`](docs/deviasi-skpl.md).
 
 ---
 
-## 1. Stack & dependencies
+## 1. Stack
 
-| Lapisan | Teknologi (versi terkunci) |
+| Lapisan | Teknologi |
 |---|---|
-| Bahasa | PHP `^8.3` |
-| Framework | Laravel `^13.17` (`laravel/framework`) |
-| Auth API | Laravel Sanctum `^4.0` (token opaque, expiry 24 jam) |
-| Database | PostgreSQL 14+ (`pgsql`; kompatibel MySQL untuk skema inti) |
-| Frontend | Blade + Vite `^8` (`laravel-vite-plugin ^3`), vanilla JS + CSS per halaman |
-| Layanan ML | Python 3.13 (diuji 3.13.18; 3.14.6 terverifikasi lokal), FastAPI, scikit-learn `1.9.1` |
-| Dev/test | PHPUnit `^12.5`, Laravel Pint, Faker, Tinker |
+| Bahasa | **TypeScript** `5.9.3` |
+| Backend | **Express** `^5.3.0` (API + render halaman HTML) |
+| Frontend | **Vite** `^8.0.0` + **Tailwind CSS** `^4.3.5` + vanilla JS + **Chart.js** `^4.6.1` |
+| Penyimpanan | **In-memory store** (`src/store.ts`) — di-seed dari `src/data/*.csv` & `*.md` |
+| Runtime | Node.js 24 (`tsx` `^4.23.15` untuk dev/prod lokal) |
+| Deploy | **Vercel** (serverless Node function, `api/index.ts`) |
 
-Daftar lengkap: `composer.json` (PHP) dan `package.json` (Node).
-Prasyarat di mesin: **PHP 8.3+, Composer 2, Node 24 + npm, PostgreSQL 14+,
-Git** (opsional), dan **Python 3.13+** hanya bila ingin menjalankan layanan ML.
+> **Database PostgreSQL tidak diperlukan.** Semua data referensi (standar
+> WHO, komposisi pangan TKPI, resep) sudah "ditempel" sebagai file di dalam
+> repo dan dibaca server saat start.
 
 ---
 
-## 2. Setup dari nol (langkah berurutan, siap salin)
+## 2. Setup lokal
 
-> Semua perintah dijalankan dari root proyek (sesuaikan dengan direktori
-> instalasi Laragon di perangkat Anda).
-### 2.1. Install dependensi
+### 2.1 Install dependensi
 
 ```sh
-composer install
 npm install
 ```
 
-### 2.2. Berkas environment
+Alternatif dengan Bun (ada `bun.lock`): `bun install`.
+
+### 2.2 Environment
+
+Salin `.env.example` menjadi `.env` (file `.env` sudah masuk `.gitignore`):
 
 ```sh
-cp .env.example .env
-php artisan key:generate
+cp .env.example .env    # Windows PowerShell: copy .env.example .env
 ```
-
-`.env` **tidak di-commit** (masuk `.gitignore`). `.env.example` sudah memuat
-nilai bawaan yang aman; isi manual yang wajib:
-
-| Variabel | Contoh | Keterangan |
-|---|---|---|
-| `APP_URL` | `http://localhost:8000` | Base URL lokal |
-| `APP_TIMEZONE` | `Asia/Jakarta` | Zona waktu aplikasi; jangan dikosongkan |
-| `DB_CONNECTION` | `pgsql` | Jangan diganti sqlite |
-| `DB_HOST` / `DB_PORT` | `127.0.0.1` / `5432` | Host PostgreSQL |
-| `DB_DATABASE` | `gizi_db` | Database utama |
-| `DB_USERNAME` / `DB_PASSWORD` | `gizi` / `••••••` | Kredensial asli hanya di `.env` lokal, **jangan** ke `.env.example` |
-| `DESA_NAMA` | `Nama Desa` | Dipakai seeder wilayah |
-
-Variabel ML dan demo (bawaan `.env.example` sudah benar untuk lokal):
 
 | Variabel | Bawaan | Keterangan |
 |---|---|---|
-| `ML_ENABLED` | `false` | `true` hanya setelah layanan ML hidup dan `ml:health` lulus |
-| `ML1_BASE_URL` / `ML2_BASE_URL` | `http://127.0.0.1:8001` | Satu FastAPI melayani ML1 & ML2; **jangan** pakai 8000 (dipakai Laravel) |
-| `ML1_CONNECT_TIMEOUT` / `ML1_TIMEOUT` | `1` / `2` | Detik |
-| `ML2_CONNECT_TIMEOUT` / `ML2_TIMEOUT` | `1` / `5` | Detik |
-| `NUTRITION_DEMO_ALLOW_DATA_LENGKAP` | `false` | Mode demo non-production; **wajib `false` di production** |
+| `PORT` | `3000` | Port server lokal |
+| `NODE_ENV` | `development` | `production` untuk mode tanpa Vite dev server |
+| `APP_NAME` | `NutriTumbuh` | Nama aplikasi |
+| `APP_TIMEZONE` | `Asia/Jakarta` | Zona waktu (dipakai untuk tanggal lokal) |
+| `DESA_NAMA` | `Desa Melati` | Nama desa pada seeder wilayah |
+| `ADMIN_PASSWORD` | *(kosong)* | Kosongkan → pakai password demo `AdminGizi123` |
+| `NUTRITION_DEMO_ALLOW_DATA_LENGKAP` | `true` | `true` = demo boleh memakai resep `DATA_LENGKAP` |
+| `ML_ENABLED` | `false` | Nonaktif secara default (fallback lokal) |
+| `ML1_BASE_URL` / `ML2_BASE_URL` | *(kosong)* | Base URL layanan ML (opsional, lihat §6) |
 
-Dengan `ML_ENABLED=false`, aplikasi tetap berjalan dan rekomendasi memakai
-fallback lokal; layanan ML tidak wajib untuk setup dasar.
+Tambahan: `DISABLE_DEMO_ACCOUNTS=true` akan **mematikan** pembuatan akun demo.
 
-### 2.3. Siapkan database (dua database!)
-
-```sql
--- sebagai superuser postgres. Ganti <password-kuat-acak> dengan password
--- buatan sendiri, mis. hasil: openssl rand -base64 24
--- (JANGAN pakai password yang sama antar laptop):
-CREATE ROLE gizi WITH LOGIN PASSWORD '<password-kuat-acak>' CREATEDB;
-CREATE DATABASE gizi_db OWNER gizi;
-CREATE DATABASE gizi_db_test OWNER gizi;
-```
-
-- `gizi_db` → dipakai aplikasi (`DB_DATABASE` di `.env`).
-- `gizi_db_test` → **hanya** untuk test otomatis (`DB_DATABASE`-nya dikunci di
-  `phpunit.xml`; user/password dibaca dari `.env` masing-masing mesin).
-
-### 2.4. Migrasi + seed
+### 2.3 Jalanin aplikasi
 
 ```sh
-php artisan migrate
-php artisan db:seed
-```
+# Development — Vite dev server (HMR) + Express, satu proses
+npm run dev
 
-Urutan seeder (`database/seeders/DatabaseSeeder.php`):
-
-1. `UserSeeder` — akun admin awal (`admin@gizi.local`, **segera ganti password!**).
-2. `WilayahSeeder` — master posyandu dari `config/wilayah.php`.
-   **WAJIB diganti daftar resmi desa** sebelum pilot (contoh bawaan:
-   "Posyandu Melati", "Posyandu Mawar").
-3. `WhoStandardsSeeder` — 729 baris baku WHO dari
-   `database/seeders/data/Permenkes_2_Tahun_2020_Standar_Antropometri_Anak.md`
-   (Tabel 1–5 & 8–12; tanpa IMT/U).
-4. `BahanSeeder` — 1146 bahan TKPI 2020 dari
-   `database/seeders/data/TKPI_2020_komposisi_pangan.csv` (upsert per nama,
-   aman di-seed ulang).
-5. `ResepSeeder` — 93 resep (62 `DATA_LENGKAP`, 31 `PERLU_VERIFIKASI`,
-   0 `TERVERIFIKASI`; takaran/satuan terdokumentasi). Sumber gizi:
-   `dataset_resep_gizi_terstandarisasi_berlabelusia_tkpi.csv` (33 lengkap,
-   46 sebagian, 14 kosong semua; sel kosong menjadi NULL). `DATA_LENGKAP`
-   mensyaratkan energi, karbohidrat, protein, dan lemak per porsi tidak NULL;
-   14 resep tanpa gizi diturunkan ke `PERLU_VERIFIKASI` dengan catatan alasan.
-   Verifikasi ahli gizi dilakukan lewat endpoint admin, bukan di seeder.
-
-Database yang sudah terisi dapat dimuat ulang tanpa mengubah bahan; status
-hanya diturunkan ke `PERLU_VERIFIKASI` bila empat makro belum lengkap:
-
-```sh
-php artisan resep:muat-gizi-tkpi --dry-run
-php artisan resep:muat-gizi-tkpi
-```
-
-Audit nilai: `docs/audit_gizi_tkpi_semua_resep.csv` (930 baris). CSV lama
-`dataset_resep_gizi_terstandarisasi_berlabelusia.csv` hanya arsip. Basis ML2
-sudah dibangun ulang dari CSV TKPI (versi `1.1.0-tkpi`, 93 resep). Pada
-15 November 2026, `php artisan ml:verify-basis` memberi 93 cocok / 0 selisih
-(exit 0). Label dan metrik K-Means tetap berasal dari basis lama dan ditandai
-`USANG_DATA_LAMA`; refit menunggu kebijakan nilai kosong. Jangan menampilkan
-label cluster sebagai analisis gizi. `ML_ENABLED` tetap `false` sampai
-layanan ML terpasang dan `ml:health` lulus (§2.5).
-
-> File di `database/seeders/data/` adalah **sumber seed mandiri**. Arsip asli
-> (`1_MonitoringGizi/`) sudah dipindah keluar proyek; **dilarang membaca file
-> `*.pdf`** — sumber angka hanya CSV/MD di atas.
-
-### 2.5. Layanan ML (opsional, port 8001)
-
-Satu FastAPI melayani ML1 (prediksi pertumbuhan) dan ML2 (rekomendasi menu).
-Laravel tetap di port 8000; jalankan ML di **8001** agar tidak bertabrakan.
-Langkah ini hanya diperlukan bila `ML_ENABLED=true` atau saat menguji
-`ml:health`/`ml:verify-basis`.
-
-Prasyarat: **Python 3.13** (diuji 3.13.18). Python 3.14.6 juga terverifikasi
-lokal, tetapi produksi memakai 3.13. `scikit-learn` dikunci `1.9.1` karena
-model ML1 dibuat dengan versi itu.
-
-```sh
-cd ml-monitoring-gizi/ml-monitoring-gizi
-
-# Windows
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install --upgrade pip
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pip install -r requirements-dev.txt   # hanya untuk pytest
-
-# Linux/macOS
-# python3 -m venv .venv && source .venv/bin/activate
-# pip install -r requirements.txt -r requirements-dev.txt
-```
-
-Jalankan layanan (biarkan terminal ini hidup):
-
-```sh
-# Windows
-.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001
-
-# Linux/macOS
-# .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
-```
-
-Cek dari root proyek (terminal lain, atau `cd ../..` lebih dulu):
-
-```sh
-curl http://127.0.0.1:8001/health
-php artisan ml:health        # harus "ML health: siap" dan exit 0
-php artisan ml:verify-basis  # 93 cocok / 0 selisih
-```
-
-Catatan:
-
-- `.venv/` sudah masuk `.gitignore`; jangan di-commit.
-- `ML_ENABLED` tetap `false` selama layanan belum dipakai; mengubahnya tidak
-  otomatis menyalakan layanan ML.
-- Setelah mengubah `.env`, jalankan `php artisan config:clear` bila konfigurasi
-  pernah di-cache.
-- Jika `ml:health` gagal, lihat §6.
-
-### 2.6. Build frontend + jalan
-
-```sh
+# Production lokal — pakai hasil build
 npm run build
-php artisan serve          # web + API, mis. http://localhost:8000
+npm start
 ```
 
-Untuk develop frontend, jalankan juga (terminal kedua):
+Buka `http://localhost:3000`.
 
-```sh
-npm run dev                # Vite dev server :5173 + HMR
-```
+### 2.4 Akun demo
 
-> ⚠️ **Penting (pelajaran dari pengerjaan):** selama `npm run dev` berjalan
-> (ditandai file `public/hot`), halaman memuat CSS/JS dari dev server, BUKAN
-> dari `public/build`. Perubahan file langsung tersaji via watcher + reload
-> biasa. Bila perubahan tak muncul: pastikan proses `vite` hidup; bila ragu,
-> matikan dev server (hapus `public/hot`) lalu `npm run build` + hard-refresh.
-> Jangan menebak-nebak — verifikasi via fetch/DevTools bila perlu.
+Dibuat otomatis setiap kali store di-seed (yaitu setiap start):
 
-### 2.7. Verifikasi instalasi
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@gizi.local` | `AdminGizi123` |
+| Kader | `kader@gizi.local` | `KaderGizi123` |
+| Orang tua | `ortu@gizi.local` | `OrtuGizi123` |
 
-```sh
-php artisan test              # 166 test PHP harus hijau
-npm run test:js               # 14 test JS
-npm run build                 # pastikan aset produksi terbentuk
-vendor/bin/pint --test        # gaya kode (opsional)
-curl http://localhost:8000/api/v1/ping
-
-# Hanya jika layanan ML (§2.5) berjalan:
-php artisan ml:health
-php artisan ml:verify-basis
-```
-
-Akun uji cepat (via `POST /api/v1/auth/register` → `/auth/login`): role
-`orang_tua`/`kader` + `wilayah_posyandu` dari master + `consent_approved: true`.
+Kader & orang tua demo sudah punya data anak contoh sehingga dashboard langsung
+terisi. Untuk production, isi `ADMIN_PASSWORD` dan set
+`DISABLE_DEMO_ACCOUNTS=true`.
 
 ---
 
-## 3. Peta proyek
+## 3. Yang bisa dicoba (semua tanpa database)
+
+- **Landing & kebijakan** — halaman publik (`/`, `/kebijakan`)
+- **Daftar akun** — `/daftar`, role `orang_tua` / `kader` / `admin`
+- **Login** — `/login`, token disimpan di `localStorage` (kedaluwarsa 24 jam)
+- **Orang tua** — daftar anak, input kondisi harian, input konsumsi, riwayat
+  pertumbuhan, grafik Z-score, rekomendasi menu, riwayat pemeriksaan review
+- **Kader** — daftar anak (Posyandu), ukur antropometri (BB/TB/posisi ukur),
+  dashboard distribusi kategori pemantauan, riwayat & logbook, perhatian khusus
+- **Admin** — CRUD bahan makanan & resep, import CSV anak/ukur, referensi
+  standar WHO & TKPI
+
+Halaman yang tersedia (19 route, dirender server-side dari `views/*.html`):
 
 ```
-app/
-  Http/Controllers/Api/V1/   Auth, Anak, Pertumbuhan, Konsumsi,
-                             Rekomendasi, Kader, AdminImpor, AdminReferensi
-  Http/Requests/             RegisterRequest, LoginRequest (+ validasi inline)
-  Models/                    User, Anak, Pertumbuhan, Konsumsi, BahanMakanan,
-                             Resep(+Bahan,Log), WhoStandard, Wilayah, AuditLog
-  Policies/                  AnakPolicy (pemilik penuh; kader baca sewilayah;
-                             admin baca-saja)
-  Rules/                     UsiaAnakMaksimal (0–60 bulan)
-  Services/                  ZScoreService, NutritionService, RecommendationService
-  Support/                   ApiResponse (envelope), AuditLogger (sinkron),
-                             AliasBahan, BahanResolver
-routes/
-  web.php                    19 Route::view (Blade) + /ukur-kader
-  api.php                    /api/v1 (throttle 120/mnt), auth:sanctum grup
-resources/
-  views/                     19 Blade + components/icon.blade.php (29 ikon SVG)
-  css/js                     per halaman + js/api.js (fetch wrapper + logout),
-                             js/gizi-format.js (format angka & tanggal lokal)
-database/
-  migrations/                users, tokens(uuidMorphs), audit_logs, anaks,
-                             who_standards(+varian), pertumbuhans,
-                             wilayahs, bahan_makanans, konsumsis,
-                             reseps(+bahan, rekomendasi_logs)
-  seeders/ (+ data/)         lihat §2.4
-config/                      app.php (timezone), nutrition.php (AKG, cutoff,
-                             Z-score, kader, rekomendasi), services.php (ML),
-                             wilayah.php
-docs/                        kontrak-api.md, panduan-operasional.md,
-                             deviasi-skpl.md, audit_gizi_tkpi_semua_resep.csv,
-                             audit-pemetaan-bahan.md
-ml-monitoring-gizi/          layanan FastAPI ML1 + ML2 (lihat §2.5)
-tests/                       Feature/ + Unit/ (ZScoreServiceTest), js/
+/  /daftar  /login  /kebijakan  /admin-referensi
+/data-kader  /review-kader  /db-kader  /perhatian-kader  /riwayat-kader  /ukur-kader
+/data-ortu  /data-dirianak  /data-pertumbuhan  /review-ortu  /db-ortu
+/input-ortu  /history-ortu  /resep-detail
 ```
 
 ---
 
-## 4. Aturan bisnis terkunci (jangan diubah tanpa diskusi)
+## 4. Struktur proyek
 
-- **Envelope & error persis SKPL**: `{success,data,message}` /
-  `{success:false,error_code,message}`; kode `CONSENT_REQUIRED`,
-  `VALIDATION_ERROR` (400), `INVALID_CREDENTIALS`, `TOKEN_EXPIRED`,
-  `UNAUTHENTICATED` (401), `FORBIDDEN_RESOURCE` (403),
-  `RESOURCE_NOT_FOUND` (404), `RATE_LIMIT_EXCEEDED` (429), `INTERNAL_ERROR` (500).
-- **Register**: `wilayah_posyandu` wajib **hanya bila role=kader** + harus ada di
-  master `wilayahs`; password min 8 huruf+angka; consent false → 400.
-- **Z-score 3 indeks** (`bb_u`, `tb_u`, `bb_tb`, tanpa IMT/U); **umur bulan-penuh**;
-  **koreksi posisi ±0,7 cm** (`posisi_ukur` opsional, wajib di form kader);
-  rentang ukur 0–60 bulan.
-- **AKG** (Permenkes 28/2019, tanpa beda L/P): 1–3th E1350/P20/L45/KH215/Fe7/Zn3;
-  4–6th E1400/P25/L50/KH220/Fe10/Zn5 (+0–5/6–11 bln). Status %AKG:
-  ≥80 cukup, 70–80 kurang, <70 sangat_kurang (`config/nutrition.php`); rata
-  bulanan di-cap 100%/zat.
-- **Rekomendasi hanya resep `TERVERIFIKASI`**; field biaya/anggaran sudah
-  dihapus. Mode demo non-production boleh memakai `DATA_LENGKAP` lewat
-  `NUTRITION_DEMO_ALLOW_DATA_LENGKAP=true`, tetapi ditolak di production.
-  `filterWajib()` selalu membuang resep tanpa energi/karbohidrat/protein/lemak
-  (termasuk saat demo), sehingga resep itu tidak masuk kandidat, tidak mengisi
-  kekurangan hasil ML2, dan tidak pernah direkomendasikan.
-  Energi tidak memicu rekomendasi sendirian: hanya defisiensi non-energi yang
-  menjadi fokus dan `prioritas_gizi` ML2, sedangkan energi tetap masuk skor
-  gizi umum sebagai faktor sekunder.
-- **RBAC**: ortu CRUD milik sendiri (IDOR→403); kader baca sewilayah + catat
-  ukur binaan + dashboard/logbook; admin baca-saja data anak, tulis referensi
-  & impor = admin.
-- **Deviasi SKPL yang disengaja** (tercatat di `docs/deviasi-skpl.md`):
-  token Sanctum opaque (bukan JWT), `DELETE/PATCH` anak, kolom
-  `energi_per100g`, kolom gizi nullable, umur 0–60, admin baca-saja data anak,
-  audit log sinkron, kunci respons tambahan, label usia resep dan ambang
-  kategori pemantauan masih baseline sementara.
+```
+api/index.ts              Entry point Vercel (export default app Express)
+server.ts                 Entry point server panjang (npm run dev / npm start)
+vercel.json               Config Vercel (build, output, includeFiles, rewrites)
+vite.config.js            Vite: base '/build/', outDir public/build, manifest
+
+src/app.ts                createApp(): mount /api/v1, static public, 19 PAGE_ROUTES
+src/views.ts              renderView(): baca views/*.html + inject tag @vite()
+src/store.ts              In-memory store + seeder (parseWhoStandards, parseTkpiBahans, parseReseps)
+src/config.ts             Konfigurasi AKG, cutoff status gizi, ambang Z-score, config kader
+src/routes/api.ts         38 endpoint /api/v1 (auth, anak, pertumbuhan, konsumsi, admin, ...)
+src/services/zscore.ts    Hitung Z-score (BB/U, TB/U, BB/TB) + koreksi posisi ukur
+src/services/nutrition.ts Analisis AKG, agregasi bulanan
+src/services/recommendation.ts  Filter & ranking rekomendasi menu
+src/support/takaran.ts    Helper takaran, normalisasi nama bahan, parse CSV
+src/data/                 Sumber data seed (CSV/MD)
+  ├─ Permenkes_2_Tahun_2020_Standar_Antropometri_Anak.md   (standar WHO, 729 baris)
+  ├─ TKPI_2020_komposisi_pangan.csv                          (1146 bahan)
+  └─ dataset_resep_gizi_terstandarisasi_berlabelusia_tkpi.csv (93 resep)
+src/assets/images/        Gambar hero & growth care
+
+views/                    19 template HTML (dibaca server-side, bukan build Vite)
+resources/css/            CSS per halaman (entry point Vite)
+resources/js/             JS per halaman + api.js (wrapper fetch window.NutriApi)
+public/                   Output statis: build/ (assets + manifest), img/, robots.txt, favicon.ico
+tests/js/                 Test JS (node --test)
+docs/                     Kontrak API, panduan operasional, deviasi SKPL, audit gizi
+```
+
+### Alur request
+
+```
+Browser → /api/v1/* (Express router, token dicek di header Bearer)
+        → src/store.ts (data in-memory, di-seed dari src/data/)
+Browser → /<halaman>  (Express merender views/*.html + menyuntik tag aset dari public/build/manifest.json)
+```
 
 ---
 
-## 5. Alur kerja harian & perintah penting
+## 5. Deploy ke Vercel
 
-```sh
-php artisan test [--filter=NamaTest]   # unit/integration (DB gizi_db_test)
-php artisan migrate                    # tambah tabel baru
-php artisan db:seed --class=NamaSeeder --force
-php artisan resep:muat-gizi-tkpi --dry-run   # cek muat ulang gizi DB terisi
-php artisan resep:muat-gizi-tkpi             # terapkan (idempoten)
-php artisan ml:health                        # cek layanan + kesiapan ML1/ML2
-php artisan ml:verify-basis                  # cocokkan basis ML2 dengan DB (93/93)
-npm run dev                            # develop FE (lihat peringatan §2.6)
-npm run build                          # sebelum serah terima/uji final
-php artisan view:cache && php artisan view:clear   # validasi sintaks Blade
-vendor/bin/pint --test                 # cek gaya kode (opsional)
+Repo ini sudah punya konfigurasi Vercel (`vercel.json`):
+
+```json
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": { "api/index.ts": { "includeFiles": "{views/**,src/data/**,src/assets/**,public/build/manifest.json}" } },
+  "rewrites": [ { "source": "/(.*)", "destination": "/api/index" } ]
+}
 ```
 
-- Test memakai `actingAs($user, 'sanctum')` (bukan header Bearer) bila satu test
-  memakai multi-user — guard Sanctum di-cache per instance aplikasi dalam test.
-- Hapus `public/hot` bila ingin halaman memakai hasil `npm run build`.
-- Frontend memanggil API via `window.NutriApi` (`resources/js/api.js`);
-  penambahan endpoint baru → tambah helper + pakai pola yang sama.
+Langkah deploy:
 
-## 6. Troubleshooting cepat
+```sh
+# 1. Login (kalau belum)
+vercel login
 
-| Gejala | Penyebab umum → solusi |
-|---|---|
-| Perubahan CSS/JS tak muncul | Dev server mati/watcher macet → restart `npm run dev`, atau hapus `public/hot` + `npm run build` + hard-refresh |
-| Test 403/401 tak terduga multi-user | Pakai `actingAs` per user, pisahkan test tanpa-token |
-| `SQLSTATE max(uuid)` | Jangan pakai `latestOfMany`/`ofMany` di PK UUID PostgreSQL — query + group di PHP (lihat `AnakController@index`) |
-| Mojibake `ðŸŽ¯` di Blade | File terkontaminasi encoding — jangan paste mentah; perbaiki via skrip decode Win-1252→UTF-8 |
-| ` streak 404` aset `/img/*.svg` | Cek nama file vs referensi; gunakan `<x-icon>` |
-| Rate-limit saat testing manual | 120 req/menit/token; tunggu 1 menit |
-| `ml:health` → `koneksi_gagal` | Layanan ML belum jalan, venv belum aktif, atau `ML1_BASE_URL`/`ML2_BASE_URL` masih `:8000` → jalankan §2.5 di port 8001 lalu ulangi |
-| `ml:health` → ML1/ML2 `tidak siap` | Dependensi/model belum lengkap (mis. `pygrowup`, `scikit-learn`) → pasang `requirements.txt` di venv yang sama |
-| Rekomendasi kosong di production | Belum ada resep `TERVERIFIKASI` → verifikasi lewat endpoint admin; mode demo hanya untuk non-production |
+# 2. Deploy dari root repo
+vercel            # preview
+vercel --prod     # production
+```
 
-## 7. Checklist serah terima pilot desa
+Atau connect repo GitHub di dashboard Vercel (**Framework Preset: Other**,
+**Build Command: `npm run build`**, **Output Directory: `public`**).
 
-1. Ganti `config/wilayah.php` dengan daftar posyandu resmi + `DESA_NAMA`, re-seed.
-2. Ganti password `admin@gizi.local`; buat akun kader per posyandu.
-3. Impor register via `POST /admin/impor-anak` + `POST /admin/impor-ukur` (CSV ≤1000
-   baris; format di `docs/kontrak-api.md`); periksa `galat[]` per respons.
-4. Pastikan minimal **satu resep `TERVERIFIKASI`**. Seeder saat ini menghasilkan
-   62 `DATA_LENGKAP`, 31 `PERLU_VERIFIKASI`, dan **0 `TERVERIFIKASI`**; tanpa
-   verifikasi ahli, production tidak punya kandidat rekomendasi.
-5. Tetapkan `APP_DEBUG=false`, `APP_TIMEZONE=Asia/Jakarta`, dan
-   `NUTRITION_DEMO_ALLOW_DATA_LENGKAP=false`.
-6. Jika memakai ML: pasang layanan sesuai §2.5, jalankan `php artisan ml:health`
-   sampai exit 0, baru set `ML_ENABLED=true` dan uji satu rekomendasi end-to-end.
-7. Latih kader: ukur benar + `posisi_ukur` wajib + login harian (token 24 jam).
-8. Backup: `pg_dump` terjadwal (detail di `docs/panduan-operasional.md`).
-9. Ingat: status gizi sistem bersifat **indikatif** — diagnosis tetap oleh nakes.
+Environment variables di dashboard Vercel (Settings → Environment Variables):
+
+| Key | Value | Catatan |
+|---|---|---|
+| `NODE_ENV` | `production` | Wajib |
+| `APP_TIMEZONE` | `Asia/Jakarta` | Wajib |
+| `DESA_NAMA` | `Desa Melati` | Sesuaikan |
+| `ADMIN_PASSWORD` | *(password kuat)* | Ganti password admin demo |
+| `NUTRITION_DEMO_ALLOW_DATA_LENGKAP` | `true` (demo) / `false` (production) | |
+| `DISABLE_DEMO_ACCOUNTS` | `true` | Matikan akun kader/ortu demo |
+| `ML_ENABLED` | `false` | Default |
+
+### Catatan penting soal serverless (cold start / data hilang)
+
+- **Data hilang saat cold start.** Semua state (`store.anaks`, `store.tokens`,
+  `store.konsumsis`, ...) hidup di memori instance. Saat instance di-recycle,
+  store di-seed ulang dari `src/data/` → data **referensi** kembali, tetapi
+  data **transaksi** (anak, pengukuran, konsumsi, token login) hilang.
+- **Token login fragile.** Token disimpan di `Map` in-memory, jadi request
+  berikutnya bisa mendarat di instance berbeda dan dianggap `UNAUTHENTICATED`.
+  Untuk demo satu user di satu sesi biasanya masih aman, tapi tidak dijamin.
+- **Solusi production:** ganti `src/store.ts` dengan adapter PostgreSQL
+  (mis. `pg` / Vercel Postgres) atau Vercel KV/Upstash. Tidak ada perubahan
+  di layer HTTP/API — hanya lapisan storage.
+
+---
+
+## 6. Layanan ML (opsional, nonaktif default)
+
+Env `ML_ENABLED`, `ML1_BASE_URL`, `ML2_BASE_URL` sudah disiapkan di `.env.example`,
+tapi implementasi TypeScript saat ini **tidak memanggil** layanan ML eksternal —
+rekomendasi menu memakai mesin regras lokal di `src/services/recommendation.ts`
+dengan data resep hasil seed. `ML_ENABLED=false` adalah perilaku normal.
+
+---
+
+## 7. Testing & quality
+
+```sh
+npm run test:js      # 14 test JS (node --test tests/js/*.test.js)
+npm run lint         # tsc --noEmit
+npm run build        # vite build → public/build
+```
+
+Test yang ada:
+- `tests/js/gizi-format.test.js` — format angka/tanggal lokal Indonesia,
+  label status gizi, daftar bulan analisis
+- `src/services/recommendation.test.ts` — logika filter rekomendasi
+- `src/app.test.ts` — smoke test aplikasi Express
+
+---
+
+## 8. Deploy Vercel — checklist cepat
+
+1. ✅ `package.json` → `typescript: "5.9.3"` (WAJIB — TS 7 crash di `@vercel/node`)
+2. ✅ `vercel.json` → `includeFiles` & `rewrites` sudah sesuai
+3. ✅ `npm run build` sukses → `public/build/assets/*` + `public/build/manifest.json`
+4. ✅ `npm install` + `npm start` untuk cek lokal sebelum deploy
+5. ⬜ `vercel login` → `vercel --prod`
+6. ⬜ Set env di dashboard Vercel (lihat §5)
+7. ⬜ Smoke test: buka `/`, login `admin@gizi.local`, cek `/api/v1/ping`
+
+---
+
+## 9. Lisensi & sumber data
+
+- Repo: `https://github.com/zenoxyn/NutriTumbuh`
+- Data standar: Permenkes No. 2 Tahun 2020 (standar antropometri anak)
+- Data pangan: TKPI 2020 (komposisi pangan)
+- Data resep: dataset resep gizi terstandarisasi berlabel usia & TKPI
+
+> README ini pernah masih mendeskripsikan versi Laravel/PostgreSQL (arsip).
+> Kode yang aktif di repo ini adalah versi TypeScript/Express.
