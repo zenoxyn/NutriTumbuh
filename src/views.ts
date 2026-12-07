@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { ViteDevServer } from 'vite';
+
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 const ICON_PATHS: Record<string, string> = {
   fork: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
@@ -82,7 +85,7 @@ let cachedManifest: Record<string, ManifestEntry> | null = null;
 
 function loadManifest(): Record<string, ManifestEntry> {
   if (cachedManifest) return cachedManifest;
-  const manifestPath = path.join(process.cwd(), 'public', 'build', 'manifest.json');
+  const manifestPath = path.join(MODULE_DIR, '..', 'public', 'build', 'manifest.json');
   if (fs.existsSync(manifestPath)) {
     cachedManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
     return cachedManifest!;
@@ -153,7 +156,13 @@ export async function renderView(
   reqUrl: string,
   vite?: ViteDevServer,
 ): Promise<string> {
-  const filePath = path.join(process.cwd(), 'views', `${viewName}.html`);
+  const filePath = path.join(MODULE_DIR, '..', 'views', `${viewName}.html`);
+  if (!fs.existsSync(filePath)) {
+    throw new Error(
+      `View "${viewName}.html" tidak ditemukan di ${filePath}. ` +
+        `Pastikan folder views/ ikut ter-bundle di function (vercel.json includeFiles).`,
+    );
+  }
   let html = fs.readFileSync(filePath, 'utf-8');
 
   html = html.replace(/<x-icon\b([^>]*)\/>/g, (_, attrs) => renderIcon(attrs));

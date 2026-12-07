@@ -4,7 +4,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.ts": {
-      "includeFiles": "{views/**,src/data/**,src/assets/**,public/build/manifest.json}"
+      "includeFiles": "{src/**,views/**,public/build/manifest.json}"
     }
   },
   "rewrites": [

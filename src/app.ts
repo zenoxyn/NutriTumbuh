@@ -1,9 +1,12 @@
 import express, { type Express } from 'express';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { ViteDevServer } from 'vite';
 import { seedStore } from './store.ts';
 import { createApiRouter } from './routes/api.ts';
 import { renderView } from './views.ts';
+
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 export const PAGE_ROUTES: Array<[string, string]> = [
   ['/', 'index'],
@@ -40,8 +43,8 @@ export function createApp(vite?: ViteDevServer): Express {
     app.use(vite.middlewares);
   }
 
-  app.use('/src/assets', express.static(path.join(process.cwd(), 'src', 'assets')));
-  app.use(express.static(path.join(process.cwd(), 'public')));
+  app.use('/src/assets', express.static(path.join(MODULE_DIR, 'assets')));
+  app.use(express.static(path.join(MODULE_DIR, '..', 'public')));
 
   for (const [routePath, viewName] of PAGE_ROUTES) {
     app.get(routePath, async (req, res, next) => {

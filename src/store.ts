@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { NUTRITION_CONFIG, WILAYAH_CONFIG, todayLocalISO } from './config.ts';
 import {
   TANPA_FUZZY,
@@ -11,6 +12,9 @@ import {
   parseTakaran,
   takaranCatatanUntuk,
 } from './support/takaran.ts';
+
+/** Module-local dir — resolvable di lokal & di Vercel function (/var/task). */
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 export type UserRole = 'orang_tua' | 'kader' | 'admin';
 
@@ -251,7 +255,7 @@ export function logAudit(userId: string | null, action: string, meta: unknown = 
 }
 
 function parseWhoStandards(): WhoStandardRecord[] {
-  const filePath = path.join(process.cwd(), 'src', 'data', 'Permenkes_2_Tahun_2020_Standar_Antropometri_Anak.md');
+  const filePath = path.join(MODULE_DIR, 'data', 'Permenkes_2_Tahun_2020_Standar_Antropometri_Anak.md');
   if (!fs.existsSync(filePath)) return [];
 
   const TABLE_MAP: Record<number, ['bb_u' | 'tb_u' | 'bb_tb', 'umur' | 'panjang', 'pb' | 'tb' | null]> = {
@@ -336,7 +340,7 @@ function toNum(v: string | undefined): number | null {
 }
 
 function parseTkpiBahans(): BahanMakananRecord[] {
-  const filePath = path.join(process.cwd(), 'src', 'data', 'TKPI_2020_komposisi_pangan.csv');
+  const filePath = path.join(MODULE_DIR, 'data', 'TKPI_2020_komposisi_pangan.csv');
   if (!fs.existsSync(filePath)) return [];
 
   const rows = parseCsv(fs.readFileSync(filePath, 'utf-8'));
@@ -425,8 +429,7 @@ function cariAtauBuatBahan(nama: string): BahanMakananRecord {
 
 function parseReseps(): ResepRecord[] {
   const filePath = path.join(
-    process.cwd(),
-    'src',
+    MODULE_DIR,
     'data',
     'dataset_resep_gizi_terstandarisasi_berlabelusia_tkpi.csv',
   );
