@@ -2,11 +2,13 @@
 
 **A child nutrition monitoring web app that supports stunting prevention at community health posts (posyandu).**
 
+<p align="center">
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-nutri--tumbuh.vercel.app-000000?logo=vercel&logoColor=white)](https://nutri-tumbuh.vercel.app/)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white)
+</p>
 
 **🔗 Live demo: [nutri-tumbuh.vercel.app](https://nutri-tumbuh.vercel.app/)**
 
